@@ -230,7 +230,7 @@ async def adm_stat(call: types.CallbackQuery):
         c_sum = (await (await db.execute("SELECT SUM(coins) FROM users")).fetchone())[0] or 0
     await call.message.answer(f"📊 <b>Statistika:</b>\n👥 Jami o‘yinchilar: <b>{u_cnt}</b>\n🪙 Aylanmadagi Coinlar: <b>{c_sum:,}</b>", parse_mode="HTML")
     await call.answer()
-  async def distribute_weekly_prizes():
+async def distribute_weekly_prizes():
     prizes = [15000, 10000, 5000, 2500, 1000]
     medals = ["🥇 1-o‘rin", "🥈 2-o‘rin", "🥉 3-o‘rin", "🏅 4-o‘rin", "🏅 5-o‘rin"]
     async with aiosqlite.connect(DB_PATH) as db:
