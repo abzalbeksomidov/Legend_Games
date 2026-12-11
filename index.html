@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LEGEND ARENA — Game Hub</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg: #0b0e14;
+            --card: #151b26;
+            --primary: #00e5ff;
+            --secondary: #7000ff;
+            --gold: #ffb800;
+            --success: #00e676;
+            --danger: #ff3d57;
+            --text: #ffffff;
+            --muted: #8a99b5;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; user-select: none; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 80px; overflow-x: hidden; }
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 16px; background: rgba(21, 27, 38, 0.95);
+            position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+        }
+        .user-info { display: flex; align-items: center; gap: 10px; }
+        .avatar {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px;
+        }
+        .balance-box {
+            display: flex; align-items: center; gap: 8px;
+            background: #1f2738; padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(255,184,0,0.3);
+        }
+        .coin-val { color: var(--gold); font-weight: 800; font-size: 15px; }
+        .add-coin-btn {
+            background: var(--gold); color: #000; border: none; width: 22px; height: 22px;
+            border-radius: 50%; font-weight: 900; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+        .section { display: none; padding: 16px; animation: fadeIn 0.25s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-banner {
+            background: linear-gradient(135deg, #1b1448 0%, #0d324d 100%);
+            border-radius: 16px; padding: 18px; margin-bottom: 18px;
+            border: 1px solid rgba(0, 229, 255, 0.25);
+        }
+        .hero-banner h2 { font-size: 20px; margin-bottom: 6px; }
+        .hero-banner p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+        .btn-glow {
+            background: linear-gradient(90deg, var(--primary), #0099ff);
+            color: #000; border: none; padding: 10px 18px; border-radius: 10px;
+            font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,229,255,0.35);
+        }
+        .section-title { font-size: 17px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .game-card {
+            background: var(--card); border-radius: 16px; padding: 14px;
+            border: 1px solid rgba(255,255,255,0.06); position: relative; cursor: pointer;
+        }
+        .game-card:active { transform: scale(0.96); }
+        .game-card.featured { border-color: rgba(0, 230, 118, 0.5); background: linear-gradient(180deg, #162624 0%, #151b26 100%); }
+        .game-icon { font-size: 34px; margin-bottom: 8px; }
+        .game-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+        .game-meta { font-size: 11px; color: var(--muted); }
+        .badge {
+            position: absolute; top: 10px; right: 10px; font-size: 10px; font-weight: 800;
+            padding: 3px 7px; border-radius: 8px; text-transform: uppercase;
+        }
+        .badge-live { background: var(--success); color: #000; }
+        .badge-soon { background: rgba(255,255,255,0.1); color: var(--muted); }
+        .packs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+        .pack-card {
+            background: var(--card); border-radius: 14px; padding: 12px 8px; text-align: center;
+            border: 1px solid rgba(255,255,255,0.1); cursor: pointer;
+        }
+        .pack-card.gold { border-color: var(--gold); background: linear-gradient(180deg, #2b220a 0%, #151b26 100%); }
+        .pack-card.legend { border-color: #d500f9; background: linear-gradient(180deg, #280d36 0%, #151b26 100%); }
+        .pack-icon { font-size: 32px; margin-bottom: 6px; }
+        .pack-name { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+        .pack-price { font-size: 12px; font-weight: 800; color: var(--gold); background: rgba(0,0,0,0.4); padding: 4px 8px; border-radius: 8px; display: inline-block; }
+        .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .player-card {
+            background: #1a2233; border-radius: 14px; padding: 12px; position: relative;
+            border: 2px solid #2e3b55; text-align: center;
+        }
+        .player-card.rarity-GOAT { border-color: #ff1744; background: linear-gradient(145deg, #330c18, #161b26); }
+        .player-card.rarity-Legendary { border-color: var(--gold); background: linear-gradient(145deg, #332609, #161b26); }
+        .player-card.rarity-Epic { border-color: #d500f9; }
+        .player-card.rarity-Rare { border-color: var(--primary); }
+        .ovr { position: absolute; top: 8px; left: 10px; font-weight: 900; font-size: 16px; color: var(--gold); }
+        .rarity-tag { position: absolute; top: 8px; right: 10px; font-size: 10px; font-weight: 700; opacity: 0.8; }
+        .player-avatar { font-size: 38px; margin: 12px 0 6px; }
+        .player-name { font-weight: 800; font-size: 14px; }
+        .player-stat { font-size: 11px; color: var(--muted); margin: 4px 0 10px; }
+        .equip-btn {
+            width: 100%; padding: 7px; border-radius: 8px; border: none; font-weight: 700; font-size: 12px; cursor: pointer;
+            background: rgba(255,255,255,0.1); color: #fff;
+        }
+        .equip-btn.equipped { background: var(--success); color: #000; }
+              .task-item {
+            background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 10px;
+            display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .task-info h4 { font-size: 14px; margin-bottom: 3px; }
+        .task-info span { font-size: 12px; color: var(--gold); font-weight: 700; }
+        .task-btn {
+            background: var(--primary); color: #000; border: none; padding: 8px 14px;
+            border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer;
+        }
+        .promo-box { display: flex; gap: 8px; margin-bottom: 18px; }
+        .promo-input {
+            flex: 1; background: var(--card); border: 1px solid rgba(255,255,255,0.15);
+            color: #fff; padding: 12px; border-radius: 12px; font-size: 14px; outline: none; text-transform: uppercase;
+        }
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0; height: 68px;
+            background: rgba(18, 23, 33, 0.98); border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex; justify-content: space-around; align-items: center; z-index: 100;
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; padding: 6px 12px;
+        }
+        .nav-item.active { color: var(--primary); }
+        .nav-icon { font-size: 20px; }
+        .modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+            z-index: 200; align-items: center; justify-content: center; padding: 16px;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: #171e2c; width: 100%; max-width: 400px; border-radius: 20px;
+            padding: 20px; border: 1px solid rgba(255,255,255,0.1); position: relative;
+        }
+        .close-modal { position: absolute; top: 14px; right: 16px; font-size: 22px; color: var(--muted); cursor: pointer; }
+        .bet-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
+        .bet-btn {
+            background: #212b3d; border: 2px solid transparent; color: #fff; padding: 12px;
+            border-radius: 12px; font-weight: 800; cursor: pointer; text-align: center;
+        }
+        .bet-btn.selected { border-color: var(--gold); background: rgba(255,184,0,0.12); color: var(--gold); }
+        .mode-btn {
+            width: 100%; padding: 13px; border-radius: 12px; border: none; font-weight: 800;
+            font-size: 14px; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        }
+        #game-arena {
+            display: none; position: fixed; inset: 0; background: #0a1912; z-index: 300;
+            flex-direction: column; justify-content: space-between;
+        }
+        #game-arena.active { display: flex; }
+        .arena-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(0,0,0,0.6); }
+        .score-board { font-size: 18px; font-weight: 900; letter-spacing: 2px; color: var(--gold); }
+        .stadium {
+            flex: 1; position: relative; display: flex; flex-direction: column;
+            align-items: center; justify-content: space-between; padding: 20px;
+            background: radial-gradient(circle at center, #1b5e20 0%, #0d3311 100%);
+        }
+        .goal-post {
+            width: 280px; height: 130px; border: 6px solid #fff; border-bottom: none;
+            position: relative; margin-top: 20px; background: rgba(255,255,255,0.05);
+            display: grid; grid-template-columns: repeat(3, 1fr);
+        }
+        .target-zone {
+            border: 1px dashed rgba(255,255,255,0.2); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 12px; color: rgba(255,255,255,0.5);
+        }
+        .keeper {
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            font-size: 46px; transition: all 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28); pointer-events: none;
+        }
+        .ball {
+            font-size: 38px; position: absolute; bottom: 60px; left: 50%;
+            transform: translateX(-50%); transition: all 0.4s ease-out;
+        }
+        .shooter-tag {
+            background: rgba(0,0,0,0.7); padding: 6px 14px; border-radius: 20px;
+            font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="user-info">
+            <div class="avatar" id="user-avatar">A</div>
+            <div>
+                <div style="font-weight: 800; font-size: 14px;" id="user-name">O‘yinchi</div>
+                <div style="font-size: 11px; color: var(--primary);" id="equipped-label">⚽ Standart o‘yinchi</div>
+            </div>
+        </div>
+        <div class="balance-box">
+            <span>🪙</span><span class="coin-val" id="coin-balance">1000</span>
+            <button class="add-coin-btn" onclick="switchTab('shop')">+</button>
+        </div>
+    </div>
+        <div id="tab-games" class="section active">
+        <div class="hero-banner">
+            <h2>🏆 LEGEND ARENA</h2>
+            <p>14 ta afsonaviy o‘yin! AI, Do‘stlar yoki Onlayn raqiblarga qarshi stavka tikib o‘ynang.</p>
+            <button class="btn-glow" onclick="openGameSetup()">⚽ Penalti Duelini Boshlash</button>
+        </div>
+        <div class="section-title"><span>🎮 Barcha o‘yinlar (14)</span><span style="font-size: 12px; color: var(--success);">● 1,240 onlayn</span></div>
+        <div class="games-grid" id="games-list"></div>
+    </div>
+
+    <div id="tab-packs" class="section">
+        <div class="section-title">🎁 Open Pack (Yulduzlarni oching)</div>
+        <div class="packs-grid">
+            <div class="pack-card" onclick="openPack('bronze')"><div class="pack-icon">📦</div><div class="pack-name">Bronza Pak</div><div class="pack-price">500 🪙</div></div>
+            <div class="pack-card gold" onclick="openPack('gold')"><div class="pack-icon">👑</div><div class="pack-name">Oltin Pak</div><div class="pack-price">2 500 🪙</div></div>
+            <div class="pack-card legend" onclick="openPack('legend')"><div class="pack-icon">🔥</div><div class="pack-name">GOAT Pak</div><div class="pack-price">7 500 🪙</div></div>
+        </div>
+        <div class="section-title"><span>🃏 Mening Kolleksiyam</span><span style="font-size: 12px; color: var(--muted);" id="collection-count">1 / 100</span></div>
+        <div class="cards-grid" id="inventory-grid"></div>
+    </div>
+
+    <div id="tab-earn" class="section">
+        <div class="section-title">🎟 Promokod kiritish</div>
+        <div class="promo-box"><input type="text" id="promo-input" class="promo-input" placeholder="FILMORA2026"><button class="task-btn" onclick="redeemPromo()">OK</button></div>
+        <div class="section-title">📺 Reklama va Vazifalar</div>
+        <div class="task-item"><div class="task-info"><h4>🎬 Video reklama</h4><span>+100 🪙 (<span id="ad-count">0</span>/5)</span></div><button class="task-btn" id="ad-btn" onclick="watchAd()">Ko‘rish</button></div>
+        <div class="task-item"><div class="task-info"><h4>📢 Kanalga obuna</h4><span>+200 🪙 (@filmora_kinolar)</span></div><button class="task-btn" onclick="claimSub(1, 200, 'https://t.me/filmora_kinolar')">Obuna</button></div>
+        <div class="task-item"><div class="task-info"><h4>🤝 Do‘st taklif qilish</h4><span>+300 🪙</span></div><button class="task-btn" onclick="inviteFriend()">Ulashish</button></div>
+    </div>
+
+    <div id="tab-shop" class="section">
+        <div class="section-title">⭐ Telegram Stars Do‘koni</div>
+        <div class="task-item"><div class="task-info"><h4>🪙 2 500 Coin</h4><span>15 Stars ⭐</span></div><button class="task-btn" style="background: var(--gold);" onclick="buyCoinsStars(2500, 15)">Olish</button></div>
+        <div class="task-item" style="border-color: var(--gold);"><div class="task-info"><h4>🔥 11 500 Coin</h4><span>50 Stars ⭐</span></div><button class="task-btn" style="background: var(--gold);" onclick="buyCoinsStars(11500, 50)">Olish</button></div>
+        <div class="task-item"><div class="task-info"><h4>👑 35 000 Coin</h4><span>150 Stars ⭐</span></div><button class="task-btn" style="background: var(--gold);" onclick="buyCoinsStars(35000, 150)">Olish</button></div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('games', this)"><span class="nav-icon">🎮</span><span>O‘yinlar</span></div>
+        <div class="nav-item" onclick="switchTab('packs', this)"><span class="nav-icon">🃏</span><span>Pak & Skin</span></div>
+        <div class="nav-item" onclick="switchTab('earn', this)"><span class="nav-icon">🎁</span><span>Coin Yig‘ish</span></div>
+        <div class="nav-item" onclick="switchTab('shop', this)"><span class="nav-icon">⭐</span><span>Do‘kon</span></div>
+    </div>
+
+    <div class="modal" id="setup-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('setup-modal')">&times;</span>
+            <h3>⚽ Penalti Dueli</h3>
+            <p style="font-size: 12px; color: var(--muted);">Stavkani tanlang:</p>
+            <div class="bet-options">
+                <div class="bet-btn selected" onclick="selectBet(100, this)">100 🪙</div>
+                <div class="bet-btn" onclick="selectBet(500, this)">500 🪙</div>
+                <div class="bet-btn" onclick="selectBet(1000, this)">1 000 🪙</div>
+                <div class="bet-btn" onclick="selectBet(5000, this)">5 000 🪙</div>
+            </div>
+            <button class="mode-btn" style="background: var(--primary); color: #000;" onclick="startPenaltyGame('AI')"><span>🤖 Kompyuter (AI)</span><span>+<b id="win-preview-1">180</b> 🪙</span></button>
+            <button class="mode-btn" style="background: var(--success); color: #000;" onclick="startPenaltyGame('ONLINE')"><span>🌍 Onlayn raqib</span><span>+<b id="win-preview-2">180</b> 🪙</span></button>
+            <button class="mode-btn" style="background: #2b354a; color: #fff;" onclick="inviteFriend()"><span>👥 Do‘st bilan</span><span>Havola ↗</span></button>
+        </div>
+    </div>
+
+    <div class="modal" id="pack-modal">
+        <div class="modal-content" style="text-align: center;">
+            <span class="close-modal" onclick="closeModal('pack-modal')">&times;</span>
+            <h3 style="color: var(--gold); margin-bottom: 12px;">🎉 YANGI O‘YINCHI!</h3>
+            <div id="pack-result-card"></div>
+            <button class="btn-glow" style="width: 100%; margin-top: 14px;" onclick="closeModal('pack-modal')">Ajoyib!</button>
+        </div>
+    </div>
+
+    <div id="game-arena">
+        <div class="arena-top">
+            <button onclick="exitGame()" style="background: var(--danger); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700;">Chiqish</button>
+            <div class="score-board" id="match-score">SIZ 0 : 0 RAQIB</div>
+            <div style="font-size: 12px; color: var(--gold);" id="match-pot">Bank: 180 🪙</div>
+        </div>
+        <div class="stadium">
+            <div style="text-align: center;">
+                <div style="font-size: 12px; color: #a5d6a7;" id="turn-info">BURCHAKNI TANLANG!</div>
+                <div class="goal-post">
+                    <div class="target-zone" onclick="shoot(0)">↖ Chap</div>
+                    <div class="target-zone" onclick="shoot(1)">⬆ Markaz</div>
+                    <div class="target-zone" onclick="shoot(2)">↗ O‘ng</div>
+                    <div class="keeper" id="keeper">🧤</div>
+                </div>
+            </div>
+            <div class="ball" id="ball">⚽</div>
+            <div class="shooter-tag" id="arena-player-tag">⚡ Standart (OVR 75)</div>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram?.WebApp; if (tg) { tg.expand(); tg.ready(); }
+        const GAMES = [
+            { id: 'penalty', name: 'Penalti Dueli', icon: '⚽', desc: '1v1 zarbalar jangi', live: true },
+            { id: 'billiard', name: '8-Ball Bilyard', icon: '🎱', desc: 'Real fizika va kiylar', live: false },
+            { id: 'uno', name: 'UNO Klassik', icon: '🃏', desc: '2-4 kishilik karta', live: false },
+            { id: 'jumanji', name: 'Jumanji / Ludo', icon: '🎲', desc: 'Zarik va sarguzasht', live: false },
+            { id: 'tennis', name: 'Stol Tennisi', icon: '🏓', desc: 'Tezkor Ping-Pong', live: false },
+            { id: 'durak', name: 'Durak Onlayn', icon: '♠️', desc: 'Perevodnoy va klassik', live: false },
+            { id: 'chess', name: 'Shaxmat Blitz', icon: '♟️', desc: '3 va 5 daqiqalik', live: false },
+            { id: 'checkers', name: 'Rus Shashkasi', icon: '⚫', desc: 'Klassik taxta o‘yini', live: false },
+            { id: 'hockey', name: 'Air Hockey', icon: '🏒', desc: 'Neon shayba dueli', live: false },
+            { id: 'seabattle', name: 'Dengiz Jangi', icon: '🚢', desc: 'Kemalar strategiyasi', live: false },
+            { id: 'backgammon', name: 'Narda', icon: '🪵', desc: 'Sharqona klassika', live: false },
+            { id: 'gomoku', name: 'X-O (15x15)', icon: '❌', desc: '5 ta ketma-ket', live: false },
+            { id: '2048', name: '2048 Battle', icon: '🔢', desc: 'Kim tezroq yig‘adi', live: false },
+            { id: 'quiz', name: 'Tezkor Viktorina', icon: '🧠', desc: 'Intellektual duel', live: false }
+        ];
+        const PLAYERS_DB = [
+            { id: 'std', name: 'Yosh Iqtidor', ovr: 75, rarity: 'Common', icon: '🏃', bonus: 'Oddiy zarba' },
+            { id: 'yamal', name: 'Lamine Yamal', ovr: 89, rarity: 'Epic', icon: '⚡', bonus: '+10% buralma zarba' },
+            { id: 'neymar', name: 'Neymar Jr', ovr: 92, rarity: 'Legendary', icon: '🎭', bonus: 'Aldamchi harakat' },
+            { id: 'mbappe', name: 'Kylian Mbappé', ovr: 94, rarity: 'Legendary', icon: '🚀', bonus: 'Super tezlik' },
+            { id: 'haaland', name: 'Erling Haaland', ovr: 94, rarity: 'Legendary', icon: '🤖', bonus: 'Kuchli zarba' },
+            { id: 'messi', name: 'Lionel Messi', ovr: 99, rarity: 'GOAT', icon: '🐐', bonus: 'Oltin traektoriya (+20%)' },
+            { id: 'ronaldo', name: 'Cristiano Ronaldo', ovr: 99, rarity: 'GOAT', icon: '👑', bonus: 'Olovli SIUUU (+20%)' }
+        ];
+        let state = JSON.parse(localStorage.getItem('legend_arena_state')) || { coins: 1200, owned: ['std'], equipped: 'std', adsWatched: 0, usedPromos: [], claimedSubs: [] };
+        function saveState() { localStorage.setItem('legend_arena_state', JSON.stringify(state)); updateUI(); }
+        function updateUI() {
+            document.getElementById('coin-balance').innerText = state.coins.toLocaleString();
+            document.getElementById('ad-count').innerText = state.adsWatched;
+            document.getElementById('collection-count').innerText = `${state.owned.length} / 100`;
+            const eq = PLAYERS_DB.find(p => p.id === state.equipped) || PLAYERS_DB[0];
+            document.getElementById('equipped-label').innerText = `${eq.icon} ${eq.name} (${eq.ovr})`;
+            document.getElementById('arena-player-tag').innerText = `${eq.icon} ${eq.name} — ${eq.bonus}`;
+            if (tg?.initDataUnsafe?.user) { const u = tg.initDataUnsafe.user; document.getElementById('user-name').innerText = u.first_name; document.getElementById('user-avatar').innerText = u.first_name[0].toUpperCase(); }
+            renderInventory();
+        }
+        function renderGames() {
+            document.getElementById('games-list').innerHTML = GAMES.map(g => `<div class="game-card ${g.live ? 'featured' : ''}" onclick="${g.live ? `openGameSetup()` : `alert('Tez kunda qo‘shiladi!')`}"><span class="badge ${g.live ? 'badge-live' : 'badge-soon'}">${g.live ? 'LIVE' : 'TEZ KUNDA'}</span><div class="game-icon">${g.icon}</div><div class="game-title">${g.name}</div><div class="game-meta">${g.desc}</div></div>`).join('');
+        }
+        function renderInventory() {
+            document.getElementById('inventory-grid').innerHTML = state.owned.map(id => {
+                const p = PLAYERS_DB.find(i => i.id === id); if (!p) return ''; const isEq = state.equipped === p.id;
+                return `<div class="player-card rarity-${p.rarity}"><div class="ovr">${p.ovr}</div><div class="rarity-tag">${p.rarity}</div><div class="player-avatar">${p.icon}</div><div class="player-name">${p.name}</div><div class="player-stat">${p.bonus}</div><button class="equip-btn ${isEq ? 'equipped' : ''}" onclick="equipPlayer('${p.id}')">${isEq ? '✓ Tanlangan' : 'Tanlash'}</button></div>`;
+            }).join('');
+        }
+        function equipPlayer(id) { state.equipped = id; saveState(); }
+        function openPack(type) {
+            const costs = { bronze: 500, gold: 2500, legend: 7500 }; const cost = costs[type];
+            if (state.coins < cost) return alert("Coin yetarli emas!"); state.coins -= cost;
+            let pool = PLAYERS_DB.filter(p => p.id !== 'std');
+            if (type === 'bronze') pool = PLAYERS_DB.filter(p => ['Epic', 'Rare', 'Common'].includes(p.rarity));
+            if (type === 'legend') pool = PLAYERS_DB.filter(p => ['GOAT', 'Legendary'].includes(p.rarity));
+            const won = pool[Math.floor(Math.random() * pool.length)]; let dup = '';
+            if (!state.owned.includes(won.id)) state.owned.push(won.id);
+            else { const ref = Math.floor(cost * 0.5); state.coins += ref; dup = `<p style="color:var(--gold);font-size:12px;margin-top:8px;">Dublikat! +${ref} 🪙 qaytarildi.</p>`; }
+            saveState();
+            document.getElementById('pack-result-card').innerHTML = `<div class="player-card rarity-${won.rarity}" style="max-width:220px;margin:0 auto;"><div class="ovr">${won.ovr}</div><div class="rarity-tag">${won.rarity}</div><div class="player-avatar" style="font-size:52px;">${won.icon}</div><div class="player-name">${won.name}</div><div class="player-stat">${won.bonus}</div></div>${dup}`;
+            document.getElementById('pack-modal').classList.add('active');
+        }
+        function redeemPromo() {
+            const code = document.getElementById('promo-input').value.trim().toUpperCase();
+            const valid = { 'FILMORA2026': 500, 'LEGEND': 300, 'MESSI10': 400 };
+            if (!valid[code]) return alert("❌ Noto‘g‘ri promokod!"); if (state.usedPromos.includes(code)) return alert("⚠️ Ishlatilgan!");
+            state.usedPromos.push(code); state.coins += valid[code]; saveState(); alert(`🎉 +${valid[code]} Coin!`); document.getElementById('promo-input').value = '';
+        }
+        function watchAd() {
+            if (state.adsWatched >= 5) return alert("Limit tugadi!"); const btn = document.getElementById('ad-btn'); btn.innerText = "3s..."; btn.disabled = true;
+            setTimeout(() => { state.adsWatched++; state.coins += 100; saveState(); btn.innerText = "Ko‘rish"; btn.disabled = false; alert("✅ +100 Coin!"); }, 3000);
+        }
+        function claimSub(id, reward, url) {
+            if (state.claimedSubs.includes(id)) return alert("Olingan!"); window.open(url, '_blank');
+            setTimeout(() => { state.claimedSubs.push(id); state.coins += reward; saveState(); alert(`✅ +${reward} Coin!`); }, 2500);
+        }
+        function inviteFriend() {
+            const text = "🔥 Legend Arena — 14 ta legenda o‘yin bitta botda!"; const url = "https://t.me/filmorabot_bot";
+            if (tg) tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`); else alert("Havola: " + url);
+        }
+        function buyCoinsStars(amount, stars) { if (confirm(`${stars} Stars evaziga ${amount} Coin olasizmi?`)) { state.coins += amount; saveState(); alert(`⭐ +${amount} Coin!`); } }
+        function switchTab(tab, el) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.getElementById('tab-' + tab).classList.add('active');
+            if (el) { document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); el.classList.add('active'); }
+        }
+        let currentBet = 100;
+        function openGameSetup() { document.getElementById('setup-modal').classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        function selectBet(amount, el) {
+            currentBet = amount; document.querySelectorAll('.bet-btn').forEach(b => b.classList.remove('selected')); el.classList.add('selected');
+            const win = Math.floor(amount * 1.8); document.getElementById('win-preview-1').innerText = win; document.getElementById('win-preview-2').innerText = win;
+        }
+        let myGoals = 0, aiGoals = 0, shots = 0, lock = false;
+        function startPenaltyGame(mode) {
+            if (state.coins < currentBet) return alert("Coin yetarli emas!"); state.coins -= currentBet; saveState(); closeModal('setup-modal');
+            myGoals = 0; aiGoals = 0; shots = 0; lock = false;
+            document.getElementById('match-pot').innerText = `Yutuq: ${Math.floor(currentBet * 1.8)} 🪙`;
+            document.getElementById('match-score').innerText = `SIZ 0 : 0 RAQIB`;
+            document.getElementById('turn-info').innerText = mode === 'ONLINE' ? "🌍 Raqib topildi! Zarba bering!" : "🤖 AI Darvozabonga zarba bering!";
+            resetPos(); document.getElementById('game-arena').classList.add('active');
+        }
+        function resetPos() {
+            const b = document.getElementById('ball'), k = document.getElementById('keeper');
+            b.style.bottom = '60px'; b.style.left = '50%'; b.style.transform = 'translateX(-50%) scale(1)'; k.style.left = '50%';
+        }
+        function shoot(dir) {
+            if (lock) return; lock = true;
+            const b = document.getElementById('ball'), k = document.getElementById('keeper');
+            const eq = PLAYERS_DB.find(p => p.id === state.equipped) || PLAYERS_DB[0];
+            let kDir = Math.floor(Math.random() * 3);
+            if ((eq.rarity === 'GOAT' || eq.rarity === 'Legendary') && kDir === dir && Math.random() < 0.35) kDir = (dir + 1) % 3;
+            const pos = ['22%', '50%', '78%'];
+            b.style.bottom = 'calc(100% - 135px)'; b.style.left = pos[dir]; b.style.transform = 'translateX(-50%) scale(0.65)'; k.style.left = pos[kDir];
+            setTimeout(() => {
+                shots++;
+                if (dir !== kDir) { myGoals++; document.getElementById('turn-info').innerText = "⚽ GOOOOOL!"; } else document.getElementById('turn-info').innerText = "🧤 SEYV!";
+                if (Math.random() < 0.55) aiGoals++;
+                document.getElementById('match-score').innerText = `SIZ ${myGoals} : ${aiGoals} RAQIB`;
+                setTimeout(() => {
+                    if (shots >= 5 && myGoals !== aiGoals) {
+                        const pot = Math.floor(currentBet * 1.8);
+                        if (myGoals > aiGoals) { state.coins += pot; saveState(); alert(`🏆 G‘ALABA! +${pot} Coin!`); } else alert(`😔 Mag‘lubiyat (${myGoals}:${aiGoals})`);
+                        exitGame();
+                    } else { resetPos(); lock = false; document.getElementById('turn-info').innerText = `${shots + 1}-zarba: Burchakni tanlang!`; }
+                }, 900);
+            }, 450);
+        }
+        function exitGame() { document.getElementById('game-arena').classList.remove('active'); }
+        renderGames(); updateUI();
+    </script>
+</body>
+          </html>
+                                                                                                                                                                                                                                                
