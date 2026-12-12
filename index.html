@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title> Filmora Games — PRO</title>
+    <title>Filmora Games — PRO</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         :root {
             --bg: #07090e; --surface: #111622; --surface-2: #192132;
@@ -60,52 +60,35 @@
         .g-title { font-weight: 800; font-size: 14px; margin-bottom: 3px; }
         .g-desc { font-size: 11px; color: var(--muted); }
 
-        /* REYTING VA TOP-5 */
         .lb-tabs { display: flex; gap: 8px; margin-bottom: 14px; background: var(--surface); padding: 5px; border-radius: 14px; }
         .lb-tab { flex: 1; text-align: center; padding: 9px; border-radius: 10px; font-size: 12px; font-weight: 800; color: var(--muted); cursor: pointer; }
         .lb-tab.active { background: var(--cyan); color: #000; }
-        .prize-banner {
-            background: linear-gradient(135deg, #3b2606, #1c150a); border: 1px solid var(--gold);
-            border-radius: 16px; padding: 12px; margin-bottom: 14px; font-size: 12px;
-        }
+        .prize-banner { background: linear-gradient(135deg, #3b2606, #1c150a); border: 1px solid var(--gold); border-radius: 16px; padding: 12px; margin-bottom: 14px; font-size: 12px; }
         .prize-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 8px; text-align: center; }
         .p-pill { background: rgba(0,0,0,0.5); padding: 6px 2px; border-radius: 8px; font-weight: 800; font-size: 10px; color: var(--gold); }
-        .lb-row {
-            display: flex; align-items: center; justify-content: space-between; background: var(--surface);
-            padding: 11px 14px; border-radius: 14px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.05);
-        }
+        .lb-row { display: flex; align-items: center; justify-content: space-between; background: var(--surface); padding: 11px 14px; border-radius: 14px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.05); }
         .lb-row.me { border-color: var(--cyan); background: rgba(0, 240, 255, 0.08); }
-        .lb-rank { width: 28px; font-weight: 900; font-size: 15px; color: var(--gold); }
 
-        /* MUKAMMAL PROFIL */
-        .prof-hero {
-            background: linear-gradient(145deg, #1b2438, #0f1420); border-radius: 20px; padding: 18px;
-            border: 1px solid rgba(0,240,255,0.25); margin-bottom: 16px; display: flex; align-items: center; gap: 14px;
-        }
-        .prof-ava {
-            width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, var(--gold), var(--red));
-            display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900;
-        }
+        .prof-hero { background: linear-gradient(145deg, #1b2438, #0f1420); border-radius: 20px; padding: 18px; border: 1px solid rgba(0,240,255,0.25); margin-bottom: 16px; display: flex; align-items: center; gap: 14px; }
+        .prof-ava { width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, var(--gold), var(--red)); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; }
         .rank-tag { display: inline-block; background: rgba(255,204,0,0.15); color: var(--gold); border: 1px solid var(--gold); padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 800; margin-top: 4px; }
         .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
         .stat-box { background: var(--surface); padding: 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); }
         .stat-lbl { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
         .stat-val { font-size: 17px; font-weight: 900; color: #fff; }
         .ach-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
-        .ach-badge { min-width: 110px; background: var(--surface); border-radius: 14px; padding: 10px; text-align: center; border: 1px solid rgba(255,255,255,0.08); opacity: 0.4; }
+        .ach-badge { min-width: 115px; background: var(--surface); border-radius: 14px; padding: 10px; text-align: center; border: 1px solid rgba(255,255,255,0.08); opacity: 0.4; font-size: 12px; font-weight: 800; }
         .ach-badge.unlocked { opacity: 1; border-color: var(--green); background: rgba(0,230,118,0.08); }
-                .packs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+
+        .packs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
         .pack { background: linear-gradient(180deg, #1e273b 0%, #101520 100%); border-radius: 16px; padding: 12px 6px; text-align: center; border: 1px solid rgba(255,255,255,0.12); cursor: pointer; }
         .pack.gold { border-color: var(--gold); }
         .pack.goat { border-color: var(--red); }
         .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-        .fut-card { border-radius: 16px; padding: 14px 10px; position: relative; text-align: center; background: linear-gradient(145deg, #1f293d, #111622); border: 2px solid #33415c; }
-        .fut-card.r-GOAT { border-color: var(--red); background: linear-gradient(145deg, #4a0d23 0%, #170d24 100%); }
-        .fut-card.r-Legendary { border-color: var(--gold); background: linear-gradient(145deg, #473508 0%, #171510 100%); }
-        .fut-card.r-Epic { border-color: #b5179e; }
-        .fut-ovr { position: absolute; top: 10px; left: 12px; font-size: 19px; font-weight: 900; color: var(--gold); }
-        .fut-rar { position: absolute; top: 10px; right: 10px; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 5px; background: rgba(0,0,0,0.45); }
-        .eq-btn { width: 100%; padding: 8px; border-radius: 10px; border: none; font-weight: 800; font-size: 12px; cursor: pointer; background: rgba(255,255,255,0.12); color: #fff; margin-top: 8px; }
+        .fut-card { border-radius: 16px; padding: 14px 10px; position: relative; text-align: center; background: linear-gradient(145deg, #1f293d, #111622); border: 2px solid #33415c; cursor: pointer; }
+        .fut-card.equipped { border-color: var(--green); box-shadow: 0 0 14px rgba(0, 230, 118, 0.25); }
+        .fut-ovr { font-size: 22px; font-weight: 900; }
+        .eq-btn { width: 100%; padding: 7px; border-radius: 10px; border: none; font-weight: 800; font-size: 11px; cursor: pointer; background: rgba(255,255,255,0.12); color: #fff; margin-top: 8px; }
         .eq-btn.active { background: var(--green); color: #000; }
 
         .row-box { background: var(--surface); border-radius: 16px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,255,255,0.06); }
@@ -114,28 +97,28 @@
         .promo-row { display: flex; gap: 8px; margin-bottom: 16px; }
         .promo-in { flex: 1; background: var(--surface); border: 1px solid rgba(0,240,255,0.25); color: #fff; padding: 12px; border-radius: 12px; font-weight: 700; outline: none; text-transform: uppercase; }
 
-        .nav-bar {
-            position: fixed; bottom: 0; left: 0; right: 0; height: 70px; background: rgba(11, 15, 25, 0.96);
-            border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-around; align-items: center; z-index: 100;
-        }
+        .nav-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 70px; background: rgba(11, 15, 25, 0.96); border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-around; align-items: center; z-index: 100; }
         .nav-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: 10px; font-weight: 700; cursor: pointer; }
         .nav-btn.active { color: var(--cyan); }
 
         .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
         .modal.active { display: flex; }
-        .m-box { background: #141b29; width: 100%; max-width: 390px; border-radius: 22px; padding: 20px; border: 1px solid rgba(0,240,255,0.25); position: relative; }
-        .m-close { position: absolute; top: 14px; right: 16px; font-size: 24px; color: var(--muted); cursor: pointer; }
-        .bets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
-        .bet { background: #1e273b; border: 2px solid transparent; padding: 12px; border-radius: 12px; font-weight: 900; text-align: center; cursor: pointer; }
+        .m-box { background: #141b29; width: 100%; max-width: 400px; border-radius: 22px; padding: 18px; border: 1px solid rgba(0,240,255,0.25); position: relative; max-height: 90vh; overflow-y: auto; }
+        .m-close { position: absolute; top: 12px; right: 16px; font-size: 24px; color: var(--muted); cursor: pointer; }
+        .bets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+        .bet { background: #1e273b; border: 2px solid transparent; padding: 9px 4px; border-radius: 10px; font-weight: 900; font-size: 11px; text-align: center; cursor: pointer; }
         .bet.selected { border-color: var(--gold); color: var(--gold); }
-        .m-play { width: 100%; padding: 14px; border-radius: 12px; border: none; font-weight: 900; font-size: 14px; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; }
+        .modes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+        .mode-btn { background: #1e273b; border: 2px solid transparent; padding: 10px 4px; border-radius: 12px; font-weight: 800; font-size: 11px; text-align: center; cursor: pointer; color: #fff; }
+        .mode-btn.selected { border-color: var(--cyan); background: rgba(0, 240, 255, 0.14); color: var(--cyan); }
+        .m-play { width: 100%; padding: 13px; border-radius: 12px; border: none; font-weight: 900; font-size: 14px; margin-top: 6px; cursor: pointer; display: flex; justify-content: space-between; }
 
-        #stadium-screen { display: none; position: fixed; inset: 0; background: #050b08; z-index: 300; flex-direction: column; }
+        #stadium-screen { display: none; position: fixed; inset: 0; background: #040814; z-index: 300; flex-direction: column; }
         #stadium-screen.active { display: flex; }
         .hud-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(0,0,0,0.75); position: absolute; top: 0; left: 0; right: 0; z-index: 10; }
         .hud-score { background: rgba(15, 23, 42, 0.9); border: 1px solid var(--gold); padding: 6px 14px; border-radius: 12px; font-weight: 900; font-size: 15px; color: var(--gold); }
         #penalty-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
-        .hud-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); border: 1px solid rgba(0,240,255,0.4); padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 800; color: var(--cyan); white-space: nowrap; }
+        .hud-hint { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); border: 1px solid rgba(0,240,255,0.4); padding: 8px 14px; border-radius: 20px; font-size: 11px; font-weight: 800; color: var(--cyan); white-space: nowrap; z-index: 15; }
     </style>
 </head>
 <body>
@@ -144,36 +127,31 @@
             <div class="avatar" id="u-ava">A</div>
             <div>
                 <div style="font-weight:900;font-size:14px;" id="u-name">O‘yinchi</div>
-                <div style="font-size:11px;color:var(--cyan);font-weight:700;" id="u-card">🏃 Yosh Iqtidor (75)</div>
+                <div style="font-size:10px;color:var(--cyan);font-weight:700;" id="u-card">⚽ Shomurodov | 🧤 Yusupov</div>
             </div>
         </div>
         <div class="wallet">
-            <span>🪙</span><span class="coin-num" id="u-coins">1200</span>
+            <span>🪙</span><span class="coin-num" id="u-coins">350</span>
             <button class="plus-btn" onclick="goTab('shop', document.getElementById('nav-shop'))">+</button>
         </div>
     </div>
 
-    <!-- 1. O'YINLAR -->
     <div id="tab-games" class="section active">
         <div class="hero">
-            <h2>⚡ LEGEND ARENA PRO</h2>
-            <p>Haftalik Top-5 reytingda g‘olib bo‘ling va 15 000 Coin gacha sovg‘a yuting!</p>
-            <button class="cta-btn" onclick="openSetup()">⚽ Penalti HD O‘ynash</button>
+            <h2>⚡ FILMORA GAMES PRO</h2>
+            <p>AI Bot, Onlayn raqib yoki Do‘stingiz bilan eFootball 3D Penaltilar seriyasida bellashing!</p>
+            <button class="cta-btn" onclick="openSetup()">⚽ Penalti eFootball 3D</button>
         </div>
         <div class="sec-head"><span>🎮 O‘yinlar (14)</span><span style="font-size:12px;color:var(--green);">● Onlayn</span></div>
         <div class="games-grid" id="g-grid"></div>
     </div>
 
-    <!-- 2. REYTING TOP-5 -->
     <div id="tab-rank" class="section">
         <div class="prize-banner">
             <div style="font-weight:900;color:var(--gold);">🏆 HAFTALIK TOP-5 SOVG‘A FONDI (Yakshanba 23:59)</div>
             <div class="prize-grid">
-                <div class="p-pill">🥇1-o‘rin<br>15,000</div>
-                <div class="p-pill">🥈2-o‘rin<br>10,000</div>
-                <div class="p-pill">🥉3-o‘rin<br>5,000</div>
-                <div class="p-pill">🏅4-o‘rin<br>2,500</div>
-                <div class="p-pill">🏅5-o‘rin<br>1,000</div>
+                <div class="p-pill">🥇1-o‘rin<br>15,000</div><div class="p-pill">🥈2-o‘rin<br>10,000</div>
+                <div class="p-pill">🥉3-o‘rin<br>5,000</div><div class="p-pill">🏅4-o‘rin<br>2,500</div><div class="p-pill">🏅5-o‘rin<br>1,000</div>
             </div>
         </div>
         <div class="lb-tabs">
@@ -181,21 +159,18 @@
             <div class="lb-tab" id="lbt-a" onclick="switchLB('alltime')">🌍 Umumiy Reyting</div>
         </div>
         <div id="lb-list"></div>
-    </div>
-
-    <!-- 3. PAK & SKIN -->
-    <div id="tab-packs" class="section">
-        <div class="sec-head"><span>🎁 Open Pack (Yulduzlar)</span></div>
+            </div>
+               <div id="tab-packs" class="section">
+        <div class="sec-head"><span>🎁 Open Pack (130+ Yulduz)</span></div>
         <div class="packs-row">
-            <div class="pack" onclick="buyPack('bronze')"><div style="font-size:30px;">📦</div><div style="font-size:12px;font-weight:800;margin:4px 0;">Bronza</div><div style="font-size:11px;color:var(--gold);font-weight:900;">500 🪙</div></div>
-            <div class="pack gold" onclick="buyPack('gold')"><div style="font-size:30px;">👑</div><div style="font-size:12px;font-weight:800;margin:4px 0;">Oltin</div><div style="font-size:11px;color:var(--gold);font-weight:900;">2 500 🪙</div></div>
-            <div class="pack goat" onclick="buyPack('legend')"><div style="font-size:30px;">🔥</div><div style="font-size:12px;font-weight:800;margin:4px 0;">GOAT</div><div style="font-size:11px;color:var(--gold);font-weight:900;">7 500 🪙</div></div>
+            <div class="pack" onclick="buyPack('bronze')"><div style="font-size:28px;">📦</div><div style="font-size:12px;font-weight:800;margin:4px 0;">Oddiy Pak</div><div style="font-size:11px;color:var(--gold);font-weight:900;">150 🪙</div></div>
+            <div class="pack gold" onclick="buyPack('gold')"><div style="font-size:28px;">👑</div><div style="font-size:12px;font-weight:800;margin:4px 0;">Oltin (91+)</div><div style="font-size:11px;color:var(--gold);font-weight:900;">500 🪙</div></div>
+            <div class="pack goat" onclick="buyPack('goat')"><div style="font-size:28px;">🔥</div><div style="font-size:12px;font-weight:800;margin:4px 0;">GOAT (96+)</div><div style="font-size:11px;color:var(--gold);font-weight:900;">1 500 🪙</div></div>
         </div>
-        <div class="sec-head"><span>🃏 Mening Tarkibim</span><span style="font-size:12px;color:var(--muted);" id="c-count">1 / 6</span></div>
+        <div class="sec-head"><span>🎒 Mening Inventorim</span><span style="font-size:12px;color:var(--cyan);" id="c-count">2 / 132</span></div>
         <div class="cards-grid" id="inv-grid"></div>
     </div>
 
-    <!-- 4. DO'KON VA BONUS (SO'M + PROMOKOD + KANALLAR) -->
     <div id="tab-shop" class="section">
         <div class="sec-head"><span>💳 O‘zbekcha So‘m Orqali Coin Olish</span></div>
         <div class="card-box">
@@ -206,18 +181,13 @@
         <div class="row-box"><div><h4>🪙 3 000 Coin</h4><span style="font-size:12px;color:var(--green);">5 000 so‘m</span></div><button class="act-btn" onclick="sendReceiptBot()">Sotib olish</button></div>
         <div class="row-box" style="border-color:var(--gold);"><div><h4>🔥 10 000 Coin</h4><span style="font-size:12px;color:var(--gold);">15 000 so‘m (Mashhur)</span></div><button class="act-btn" style="background:var(--gold);" onclick="sendReceiptBot()">Sotib olish</button></div>
         <div class="row-box"><div><h4>👑 30 000 Coin</h4><span style="font-size:12px;color:var(--green);">40 000 so‘m</span></div><button class="act-btn" onclick="sendReceiptBot()">Sotib olish</button></div>
-        <div class="row-box"><div><h4>💎 85 000 Coin</h4><span style="font-size:12px;color:var(--green);">100 000 so‘m</span></div><button class="act-btn" onclick="sendReceiptBot()">Sotib olish</button></div>
-
         <div class="sec-head" style="margin-top:16px;"><span>🎟 Promokod Kiritish</span></div>
         <div class="promo-row"><input type="text" id="p-in" class="promo-in" placeholder="KODNI YOZING"><button class="act-btn" onclick="usePromo()">OK</button></div>
-
-        <div class="sec-head"><span>📢 Kanallar va Kunlik Bonuslar</span></div>
-        <div class="row-box"><div><h4>🎬 Video reklama</h4><span style="font-size:12px;color:var(--gold);">+100 🪙 (<span id="ad-c">0</span>/5)</span></div><button class="act-btn" onclick="watchAd()">Ko‘rish</button></div>
+        <div class="sec-head"><span>📢 Kanallar va Bonuslar</span></div>
         <div id="channels-list"></div>
         <div class="row-box"><div><h4>🤝 Do‘st taklif qilish</h4><span style="font-size:12px;color:var(--gold);">Har bir do‘stga +300 🪙</span></div><button class="act-btn" onclick="shareBot()">Ulashish</button></div>
     </div>
 
-    <!-- 5. MUKAMMAL PROFIL -->
     <div id="tab-profile" class="section">
         <div class="prof-hero">
             <div class="prof-ava" id="p-ava">A</div>
@@ -229,9 +199,9 @@
         </div>
         <div class="stat-grid">
             <div class="stat-box"><div class="stat-lbl">⏱ Jami o‘yin vaqti</div><div class="stat-val" id="st-time">0 daq</div></div>
-            <div class="stat-box"><div class="stat-lbl">🔥 Eng ko‘p o‘ynalgan</div><div class="stat-val" style="font-size:14px;color:var(--cyan);" id="st-fav">Penalti HD (0 daq)</div></div>
+            <div class="stat-box"><div class="stat-lbl">🔥 Eng ko‘p o‘ynalgan</div><div class="stat-val" style="font-size:13px;color:var(--cyan);" id="st-fav">Penalti 3D</div></div>
             <div class="stat-box"><div class="stat-lbl">📊 G‘alabalar (Win Rate)</div><div class="stat-val" style="color:var(--green);" id="st-wr">0% (0/0)</div></div>
-            <div class="stat-box"><div class="stat-lbl">⚡ Maks. g‘alaba seriyasi</div><div class="stat-val" style="color:var(--gold);" id="st-str">0 ta ketma-ket</div></div>
+            <div class="stat-box"><div class="stat-lbl">⚡ Maks. g‘alaba seriyasi</div><div class="stat-val" style="color:var(--gold);" id="st-str">0 ta</div></div>
         </div>
         <div class="sec-head"><span>🏅 Yutuqlar (Achievements)</span></div>
         <div class="ach-row" id="ach-row"></div>
@@ -242,7 +212,7 @@
     <div class="nav-bar">
         <div class="nav-btn active" onclick="goTab('games',this)"><span style="font-size:19px;">🎮</span><span>O‘yinlar</span></div>
         <div class="nav-btn" onclick="goTab('rank',this)"><span style="font-size:19px;">🏆</span><span>Reyting</span></div>
-        <div class="nav-btn" onclick="goTab('packs',this)"><span style="font-size:19px;">🃏</span><span>Paklar</span></div>
+        <div class="nav-btn" onclick="goTab('packs',this)"><span style="font-size:19px;">🃏</span><span>Inventor</span></div>
         <div class="nav-btn" id="nav-shop" onclick="goTab('shop',this)"><span style="font-size:19px;">💳</span><span>Do‘kon</span></div>
         <div class="nav-btn" id="nav-prof" onclick="goTab('profile',this)"><span style="font-size:19px;">👤</span><span>Profilim</span></div>
     </div>
@@ -250,23 +220,26 @@
     <div class="modal" id="m-setup">
         <div class="m-box">
             <span class="m-close" onclick="closeM('m-setup')">&times;</span>
-            <h3>⚽ Penalti HD — Stavka</h3>
+            <h3>⚽ Penalti eFootball 3D</h3>
+            <div id="sub-wall"></div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:8px;font-weight:700;">🎮 REJIMNI TANLANG:</div>
+            <div class="modes-grid">
+                <div class="mode-btn selected" onclick="setMode('AI',this)">🤖 AI Bot</div>
+                <div class="mode-btn" onclick="setMode('ONLINE',this)">🌍 Onlayn</div>
+                <div class="mode-btn" onclick="setMode('FRIEND',this)">🤝 Do‘st bilan</div>
+            </div>
+            <div id="friend-invite-bar" style="display:none;margin-bottom:8px;">
+                <button onclick="shareBot()" style="width:100%;padding:8px;border-radius:10px;border:1px dashed var(--cyan);background:rgba(0,240,255,0.1);color:var(--cyan);font-size:11px;font-weight:800;">📨 Telegram orqali do‘stni chaqirish (yoki 1 telefonda 2 kishi o‘ynang)</button>
+            </div>
+            <div style="font-size:11px;color:#94a3b8;font-weight:700;">💰 STAVKA MIQDORI:</div>
             <div class="bets">
                 <div class="bet selected" onclick="setBet(100,this)">100 🪙</div>
                 <div class="bet" onclick="setBet(500,this)">500 🪙</div>
                 <div class="bet" onclick="setBet(1000,this)">1 000 🪙</div>
                 <div class="bet" onclick="setBet(5000,this)">5 000 🪙</div>
             </div>
-            <button class="m-play" style="background:var(--cyan);color:#000;" onclick="launchMatch()"><span>🤖 Boshlash (AI / Onlayn)</span><span>+<b id="w1">180</b> 🪙</span></button>
-        </div>
-    </div>
-
-    <div class="modal" id="m-pack">
-        <div class="m-box" style="text-align:center;">
-            <span class="m-close" onclick="closeM('m-pack')">&times;</span>
-            <h3 style="color:var(--gold);margin-bottom:12px;">🎉 YANGI KARTA!</h3>
-            <div id="pack-res"></div>
-            <button class="cta-btn" style="width:100%;margin-top:14px;" onclick="closeM('m-pack')">Davom etish</button>
+            <div id="penalty-lineup-box"></div>
+            <button class="m-play" id="btn-start-match" style="background:var(--cyan);color:#000;" onclick="launchMatch()"><span>🚀 O‘yinni Boshlash</span><span>+<b id="w1">180</b> 🪙</span></button>
         </div>
     </div>
 
@@ -277,16 +250,16 @@
             <div style="font-size:12px;color:var(--gold);font-weight:800;" id="hud-pot">180 🪙</div>
         </div>
         <canvas id="penalty-canvas"></canvas>
-        <div class="hud-hint" id="hud-msg">👆 TO‘PDAN DARVOZAGA SVAYP QILING!</div>
+        <div class="hud-hint" id="hud-msg">👆 TO‘PDAN EGRI SVAYP QILIB BURAB TEPING!</div>
     </div>
 
     <script>
-        const API = "https://legend-games-bot.onrender.com";
+        const API_URL = "https://legend-games-bot.onrender.com";
         const tg = window.Telegram?.WebApp; if (tg) { tg.expand(); tg.ready(); }
         const tgUser = tg?.initDataUnsafe?.user || { id: 999999, first_name: "Mehmon", username: "" };
 
         const GAMES = [
-            { name: 'Penalti HD', icon: '⚽', desc: '3D stadion va svayp zarba', live: true },
+            { name: 'Penalti 3D', icon: '⚽', desc: 'AI, Onlayn va Do‘st bilan', live: true },
             { name: '8-Ball Bilyard', icon: '🎱', desc: 'Real fizika va kiylar', live: false },
             { name: 'UNO Klassik', icon: '🃏', desc: '2-4 kishilik karta', live: false },
             { name: 'Jumanji / Ludo', icon: '🎲', desc: 'Zarik va sarguzasht', live: false },
@@ -301,7 +274,8 @@
             { name: '2048 Battle', icon: '🔢', desc: 'Kim tezroq yig‘adi', live: false },
             { name: 'Tezkor Viktorina', icon: '🧠', desc: 'Intellektual duel', live: false }
         ];
-                const STRIKERS_RAW = [
+
+        const STRIKERS_RAW = [
             "Lionel Messi|99|GOAT|#00f0ff", "Cristiano Ronaldo|99|GOAT|#ffcc00", "Pelé|99|GOAT|#00e676", "Diego Maradona|99|GOAT|#38bdf8",
             "Zinedine Zidane|97|ICON|#a855f7", "Ronaldo Nazário|98|ICON|#facc15", "Ronaldinho|97|ICON|#fb923c", "Thierry Henry|96|ICON|#ef4444",
             "Johan Cruyff|97|ICON|#f97316", "Marco van Basten|96|ICON|#fb7185", "David Beckham|95|ICON|#e2e8f0", "Roberto Carlos|95|ICON|#eab308",
@@ -322,8 +296,7 @@
             "Gabriel Jesus|88|PRO|#ef4444", "Gabriel Martinelli|89|PRO|#ef4444", "Nicolò Barella|91|STAR|#3b82f6", "Hakan Çalhanoğlu|90|PRO|#3b82f6",
             "Marcus Thuram|89|PRO|#3b82f6", "Christian Pulisic|89|PRO|#dc2626", "Nico Williams|90|PRO|#ef4444", "Dani Olmo|90|PRO|#ef4444",
             "Xavi Simons|89|PRO|#f97316", "Benjamin Šeško|88|PRO|#ef4444", "Leroy Sané|89|PRO|#dc2626", "Thomas Müller|90|ICON|#dc2626",
-            "Marco Reus|90|ICON|#facc15", "Cole Palmer|91|STAR|#3b82f6", "Eldor Shomurodov|90|STAR|#00f0ff", "Abbosbek Fayzullaev|90|STAR|#00e676",
-            "Jaloliddin Masharipov|88|PRO|#00f0ff"
+            "Marco Reus|90|ICON|#facc15", "Eldor Shomurodov|90|STAR|#00f0ff", "Abbosbek Fayzullaev|90|STAR|#00e676", "Jaloliddin Masharipov|88|PRO|#00f0ff"
         ];
         const KEEPERS_RAW = [
             "Gianluigi Buffon|98|GOAT|#00e676", "Lev Yashin|99|GOAT|#00f0ff", "Iker Casillas|97|ICON|#facc15", "Manuel Neuer|97|ICON|#ef4444",
@@ -343,113 +316,164 @@
             ...STRIKERS_RAW.map((s, i) => { const [name, ovr, rar, color] = s.split('|'); return { id: 'st_' + i, role: 'ST', name, ovr: +ovr, rar, color }; }),
             ...KEEPERS_RAW.map((s, i) => { const [name, ovr, rar, color] = s.split('|'); return { id: 'gk_' + i, role: 'GK', name, ovr: +ovr, rar, color }; })
         ];
+             let st = { coins: 350, wins: 0, losses: 0, streak: 0, max_streak: 0, play_seconds: 0, weekly_pts: 0, total_pts: 0, cards: ["st_81", "gk_46"], eq_st: "st_81", eq_gk: "gk_46", game_stats: {}, history: [] };
+        let bet = 100, gameMode = 'AI', matchStartTs = 0, lbMode = 'weekly', onlineRivalName = "Raqib";
 
-        let st = { coins: 350, wins: 0, losses: 0, streak: 0, max_streak: 0, play_seconds: 0, weekly_pts: 0, total_pts: 0, cards: ["st_82", "gk_46"], eq_st: "st_82", eq_gk: "gk_46", game_stats: {}, history: [] };
-        let bet = 50, matchStartTs = 0;
+        function renderGamesGrid() {
+            document.getElementById('g-grid').innerHTML = GAMES.map(g => `
+                <div class="g-card ${g.live ? 'live-card' : ''}" onclick="${g.live ? 'openSetup()' : 'alert(\"⏳ Bu o‘yin tez kunda qo‘shiladi!\")'}">
+                    <span class="g-badge ${g.live ? 'b-live' : 'b-soon'}">${g.live ? 'LIVE 3D' : 'TEZ KUNDA'}</span>
+                    <div class="g-icon">${g.icon}</div>
+                    <div class="g-title">${g.name}</div>
+                    <div class="g-desc">${g.desc}</div>
+                </div>
+            `).join('');
+        }
 
         async function loadServer() {
+            renderGamesGrid();
+            document.getElementById('u-name').innerText = tgUser.first_name;
+            document.getElementById('u-ava').innerText = (tgUser.first_name || "A")[0].toUpperCase();
+            document.getElementById('p-name').innerText = tgUser.first_name;
+            document.getElementById('p-ava').innerText = (tgUser.first_name || "A")[0].toUpperCase();
+            document.getElementById('p-id').innerText = `ID: ${tgUser.id}`;
             try {
                 const res = await fetch(`${API_URL}/api/user/${tgUser.id}?name=${encodeURIComponent(tgUser.first_name)}`);
                 const d = await res.json();
                 if (d.coins !== undefined) st = { ...st, ...d };
-                if (!st.cards || !st.cards.length) st.cards = ["st_82", "gk_46"];
-                if (!st.eq_st) st.eq_st = st.cards.find(c => c.startsWith('st_')) || "st_82";
+                if (!st.cards || !st.cards.length) st.cards = ["st_81", "gk_46"];
+                if (!st.eq_st) st.eq_st = st.cards.find(c => c.startsWith('st_')) || "st_81";
                 if (!st.eq_gk) st.eq_gk = st.cards.find(c => c.startsWith('gk_')) || "gk_46";
             } catch (e) {}
             updateUI();
         }
+
         async function syncServer(txTitle = "", txVal = "") {
             updateUI();
             try { await fetch(`${API_URL}/api/sync`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user_id: tgUser.id, name: tgUser.first_name, ...st, tx_title: txTitle, tx_val: txVal }) }); } catch (e) {}
         }
+
         function updateUI() {
-            document.getElementById('ui-coins').innerText = st.coins.toLocaleString();
+            document.getElementById('u-coins').innerText = st.coins.toLocaleString();
             const curST = DB.find(x => x.id === st.eq_st) || DB[0];
             const curGK = DB.find(x => x.id === st.eq_gk) || DB.find(x => x.role === 'GK');
-            document.getElementById('ui-eq-name').innerText = `⚽ ${curST.name} (${curST.ovr}) | 🧤 ${curGK.name} (${curGK.ovr})`;
-            document.getElementById('ui-cards-cnt').innerText = `${st.cards.length}/${DB.length} Yulduz`;
-            const grid = document.getElementById('cards-grid'); grid.innerHTML = '';
+            document.getElementById('u-card').innerText = `⚽ ${curST.name} (${curST.ovr}) | 🧤 ${curGK.name} (${curGK.ovr})`;
+            document.getElementById('c-count').innerText = `${st.cards.length} / ${DB.length}`;
+            const grid = document.getElementById('inv-grid'); grid.innerHTML = '';
             st.cards.forEach(cid => {
                 const c = DB.find(x => x.id === cid); if (!c) return;
                 const isEq = (c.role === 'ST' && st.eq_st === cid) || (c.role === 'GK' && st.eq_gk === cid);
-                grid.innerHTML += `<div class="p-card ${isEq ? 'equipped' : ''}" onclick="equipCard('${cid}')"><div class="ovr" style="color:${c.color}">${c.ovr}</div><div style="font-size:10px;color:${c.color};font-weight:800;">${c.role === 'GK' ? '🧤 GK' : '⚽ ST'} • ${c.rar}</div><div style="font-size:12px;font-weight:800;margin-top:4px;">${c.name}</div><div style="font-size:10px;color:#94a3b8;margin-top:3px;">${isEq ? '✅ TANLANGAN' : 'Tanlash'}</div></div>`;
+                grid.innerHTML += `<div class="fut-card ${isEq ? 'equipped' : ''}" onclick="equipCard('${cid}')"><div class="fut-ovr" style="color:${c.color}">${c.ovr}</div><div style="font-size:10px;color:${c.color};font-weight:800;">${c.role === 'GK' ? '🧤 GK' : '⚽ ST'} • ${c.rar}</div><div style="font-size:13px;font-weight:800;margin-top:4px;">${c.name}</div><button class="eq-btn ${isEq ? 'active' : ''}">${isEq ? '✅ TARKIBDA' : 'Tanlash'}</button></div>`;
             });
         }
+
         function equipCard(id) { const c = DB.find(x => x.id === id); if (!c) return; if (c.role === 'GK') st.eq_gk = id; else st.eq_st = id; syncServer(); }
+
         function buyPack(type) {
-            const cost = type === 'gold' ? 500 : 150;
+            const cost = type === 'goat' ? 1500 : (type === 'gold' ? 500 : 150);
             if (st.coins < cost) return alert("Coin yetarli emas!");
             st.coins -= cost;
-            const pool = type === 'gold' ? DB.filter(x => x.ovr >= 91) : DB;
+            const pool = type === 'goat' ? DB.filter(x => x.ovr >= 96) : (type === 'gold' ? DB.filter(x => x.ovr >= 91) : DB);
             const win = pool[Math.floor(Math.random() * pool.length)];
             let msg = `🎉 YANGI YULDUZ: ${win.role === 'GK' ? '🧤' : '⚽'} ${win.name} (${win.ovr} OVR - ${win.rar})!`;
-            if (!st.cards.includes(win.id)) { st.cards.push(win.id); equipCard(win.id); } else { st.coins += 75; msg += "\n(Dublikat: +75 Coin qaytdi!)"; }
+            if (!st.cards.includes(win.id)) { st.cards.push(win.id); equipCard(win.id); }
+            else { const ref = Math.floor(cost / 2); st.coins += ref; msg += `\n(Dublikat: +${ref} Coin qaytdi!)`; }
             syncServer(`🎴 ${type.toUpperCase()} Pak`, `-${cost} 🪙`); alert(msg);
         }
-        function switchTab(id, el) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(id).classList.add('active'); el.classList.add('active');
-            if (id === 'tab-rank') loadLeaderboard(); if (id === 'tab-prof') renderProfile();
+
+        function goTab(name, el) {
+            document.querySelectorAll('.section').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + name).classList.add('active');
+            if (el) el.classList.add('active');
+            if (name === 'rank') loadLeaderboard(); if (name === 'profile') renderProfile(); if (name === 'shop') loadShopConfig();
         }
+
+        function switchLB(mode) {
+            lbMode = mode;
+            document.getElementById('lbt-w').classList.toggle('active', mode === 'weekly');
+            document.getElementById('lbt-a').classList.toggle('active', mode === 'alltime');
+            loadLeaderboard();
+        }
+
         async function loadLeaderboard() {
             const box = document.getElementById('lb-list'); box.innerHTML = '<div style="text-align:center;padding:20px;">⏳ Yuklanmoqda...</div>';
             try {
                 const res = await fetch(`${API_URL}/api/leaderboard`); const d = await res.json();
-                document.getElementById('my-wk-pts').innerText = `${st.weekly_pts || 0} ochko`;
-                const prizes = ["🥇 1000 🪙", "🥈 500 🪙", "🥉 300 🪙", "4️⃣ 150 🪙", "5️⃣ 100 🪙"];
-                box.innerHTML = d.top.length ? "" : "<div style='text-align:center;color:#94a3b8;padding:20px;'>Hali o‘yinchilar yo‘q!</div>";
-                d.top.forEach((u, i) => { box.innerHTML += `<div class="lb-row ${i===0?'top1':''}"><div style="display:flex;align-items:center;gap:10px;"><b style="color:var(--gold);width:22px;">#${i+1}</b><div><div style="font-weight:800;font-size:14px;">${u.name}</div><div style="font-size:11px;color:#94a3b8;">${u.wins} g‘alaba • ${u.pts} ochko</div></div></div><span style="background:rgba(255,204,0,0.15);color:var(--gold);padding:4px 8px;border-radius:8px;font-size:11px;font-weight:800;">${prizes[i]}</span></div>`; });
-            } catch (e) { box.innerHTML = "Server bilan aloqa yo‘q"; }
+                const list = lbMode === 'weekly' ? (d.weekly || d.top || []) : (d.alltime || d.top || []);
+                const prizes = ["🥇 15,000 🪙", "🥈 10,000 🪙", "🥉 5,000 🪙", "4️⃣ 2,500 🪙", "5️⃣ 1,000 🪙"];
+                box.innerHTML = list.length ? "" : "<div style='text-align:center;color:#94a3b8;padding:20px;'>Hali o‘yinchilar yo‘q!</div>";
+                list.forEach((u, i) => {
+                    box.innerHTML += `<div class="lb-row ${u.user_id==tgUser.id?'me':''}"><div style="display:flex;align-items:center;gap:10px;"><b style="color:var(--gold);width:24px;">#${i+1}</b><div><div style="font-weight:800;font-size:14px;">${u.name}</div><div style="font-size:11px;color:#94a3b8;">${u.wins || 0} g‘alaba • ${u.pts || u.weekly_pts || 0} ochko</div></div></div>${i < 5 ? `<span style="background:rgba(255,204,0,0.15);color:var(--gold);padding:4px 8px;border-radius:8px;font-size:11px;font-weight:800;">${prizes[i]}</span>` : ''}</div>`;
+                });
+            } catch (e) { box.innerHTML = "<div style='text-align:center;color:#94a3b8;padding:20px;'>Server bilan aloqa yo‘q</div>"; }
         }
+
         function renderProfile() {
-            const totalGames = (st.wins || 0) + (st.losses || 0), wr = totalGames ? Math.round((st.wins / totalGames) * 100) : 0, mins = Math.floor((st.play_seconds || 0) / 60), hrs = (mins / 60).toFixed(1);
-            const rank = st.total_pts >= 5000 ? "👑 AFSONA" : (st.total_pts >= 1500 ? "💎 OLMOZ" : (st.total_pts >= 500 ? "🥇 OLTIN" : "🥉 BRONZA"));
-            document.getElementById('prof-stats').innerHTML = `<div class="stat-box"><div class="val" style="color:var(--cyan);">${hrs} s</div><div class="lbl">O‘yin vaqti (${mins} daq)</div></div><div class="stat-box"><div class="val" style="color:var(--green);">${wr}%</div><div class="lbl">G‘alaba (${st.wins}W / ${st.losses}L)</div></div><div class="stat-box"><div class="val" style="color:var(--gold);">🔥 ${st.max_streak || 0}</div><div class="lbl">Eng uzun seriya</div></div><div class="stat-box"><div class="val" style="color:#c084fc;">${rank}</div><div class="lbl">Daraja (${st.total_pts || 0} pts)</div></div>`;
-            const gs = document.getElementById('prof-games'), entries = Object.entries(st.game_stats || {});
-            gs.innerHTML = entries.length ? entries.map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;"><span>🎮 ${k}</span><b>${Math.max(1, Math.round(v/60))} daqiqa</b></div>`).join('') : '<div style="font-size:12px;color:#94a3b8;">Hali o‘yin o‘ynalmagan</div>';
+            const totalGames = (st.wins || 0) + (st.losses || 0), wr = totalGames ? Math.round((st.wins / totalGames) * 100) : 0, mins = Math.floor((st.play_seconds || 0) / 60);
+            document.getElementById('p-rank').innerText = st.total_pts >= 5000 ? "👑 AFSONA LIGA" : (st.total_pts >= 1500 ? "💎 OLMOZ LIGA" : (st.total_pts >= 500 ? "🥇 OLTIN LIGA" : "🥉 BRONZA LIGA"));
+            document.getElementById('st-time').innerText = `${mins} daqiqa`;
+            document.getElementById('st-wr').innerText = `${wr}% (${st.wins}/${totalGames})`;
+            document.getElementById('st-str').innerText = `${st.max_streak || 0} ta ketma-ket`;
+            const entries = Object.entries(st.game_stats || {});
+            document.getElementById('st-fav').innerText = entries.length ? `${entries[0][0]} (${Math.max(1, Math.round(entries[0][1]/60))} daq)` : "Penalti 3D (0 daq)";
             const achs = [{ icon: "⚽", name: "Ilk G‘alaba", ok: st.wins >= 1 }, { icon: "🔥", name: "3x Seriya", ok: st.max_streak >= 3 }, { icon: "🎴", name: "10 ta Yulduz", ok: st.cards.length >= 10 }, { icon: "💰", name: "Boyvachcha (1000+)", ok: st.coins >= 1000 }];
-            document.getElementById('prof-ach').innerHTML = achs.map(a => `<span class="badge ${a.ok?'unlocked':''}">${a.icon} ${a.name}</span>`).join('');
-            const txBox = document.getElementById('prof-tx');
-            txBox.innerHTML = (st.history && st.history.length) ? st.history.slice(0, 15).map(h => `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;"><span>${h.t}</span><b style="color:var(--gold);">${h.v}</b></div>`).join('') : '<div style="font-size:12px;color:#94a3b8;">Tarix bo‘sh</div>';
+            document.getElementById('ach-row').innerHTML = achs.map(a => `<div class="ach-badge ${a.ok?'unlocked':''}">${a.icon}<br>${a.name}</div>`).join('');
+            const txBox = document.getElementById('tx-list');
+            txBox.innerHTML = (st.history && st.history.length) ? st.history.slice(0, 15).map(h => `<div class="row-box" style="padding:10px 14px;"><span style="font-size:12px;">${h.t}</span><b style="color:var(--gold);font-size:12px;">${h.v}</b></div>`).join('') : '<div style="font-size:12px;color:#94a3b8;">Tarix bo‘sh</div>';
         }
-        async function claimPromo() {
-            const code = document.getElementById('promo-inp').value.trim(); if (!code) return;
+
+        async function usePromo() {
+            const code = document.getElementById('p-in').value.trim(); if (!code) return;
             try {
                 const res = await fetch(`${API_URL}/api/promo`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user_id: tgUser.id, code }) });
                 const d = await res.json();
                 if (d.ok) { st.coins += d.reward; syncServer(`🎁 Promo: ${code}`, `+${d.reward} 🪙`); alert(`🎉 +${d.reward} Coin qo‘shildi!`); } else alert(d.msg || "Xato promokod!");
             } catch (e) { alert("Server xatosi"); }
         }
+
+        async function loadShopConfig() {
+            try {
+                const res = await fetch(`${API_URL}/api/config`); const d = await res.json();
+                document.getElementById('admin-card').innerText = d.card || "Admin karta kiritmagan";
+                document.getElementById('channels-list').innerHTML = (d.channels || []).map(c => `<div class="row-box"><div><h4>📢 ${c}</h4><span style="font-size:11px;color:var(--cyan);">Majburiy obuna kanali</span></div><a href="https://t.me/${c.replace('@','')}" target="_blank" class="act-btn" style="text-decoration:none;">Kirish</a></div>`).join('');
+            } catch (e) {}
+        }
+
         async function openSetup() {
             document.getElementById('m-setup').classList.add('active'); renderLineupSelector();
             try {
                 const res = await fetch(`${API_URL}/api/check_sub/${tgUser.id}`); const d = await res.json();
                 const box = document.getElementById('sub-wall'), btn = document.getElementById('btn-start-match');
-                if (!d.ok && d.missing.length) {
+                if (!d.ok && d.missing && d.missing.length) {
                     btn.disabled = true; btn.style.opacity = '0.4';
                     box.innerHTML = `<div style="background:rgba(255,42,85,0.12);border:1px solid var(--red);padding:12px;border-radius:14px;margin-bottom:12px;"><div style="font-size:12px;font-weight:800;color:#fca5a5;margin-bottom:8px;">⚠️ O‘ynash uchun kanallarga obuna bo‘ling:</div>` + d.missing.map(c => `<a href="https://t.me/${c.replace('@','')}" target="_blank" style="display:block;background:var(--red);color:#fff;text-decoration:none;padding:8px;border-radius:8px;font-weight:800;font-size:12px;margin-bottom:6px;text-align:center;">➕ ${c} ga obuna bo‘lish</a>`).join('') + `<button onclick="openSetup()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #fff;background:transparent;color:#fff;font-weight:800;font-size:12px;">🔄 Tekshirish</button></div>`;
                 } else { box.innerHTML = ""; btn.disabled = false; btn.style.opacity = '1'; }
             } catch (e) {}
         }
+
         function renderLineupSelector() {
-            const modalBox = document.querySelector('#m-setup .modal');
-            let lineupBox = document.getElementById('penalty-lineup-box');
-            if (!lineupBox) { lineupBox = document.createElement('div'); lineupBox.id = 'penalty-lineup-box'; lineupBox.style.cssText = 'margin:12px 0;padding:12px;background:rgba(15,23,42,0.85);border:1px solid rgba(0,240,255,0.25);border-radius:14px;'; modalBox.insertBefore(lineupBox, document.getElementById('btn-start-match')); }
+            const lineupBox = document.getElementById('penalty-lineup-box');
+            lineupBox.style.cssText = 'margin:10px 0;padding:10px;background:rgba(15,23,42,0.85);border:1px solid rgba(0,240,255,0.25);border-radius:14px;';
             const ownedCards = st.cards.map(id => DB.find(x => x.id === id)).filter(Boolean);
             const mySTs = ownedCards.filter(c => c.role === 'ST'), myGKs = ownedCards.filter(c => c.role === 'GK');
-            lineupBox.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-size:12px;font-weight:900;color:var(--cyan);">🎒 INVENTORDAN TARKIB TANLASH</span><button onclick="buyPack('silver');renderLineupSelector();" style="background:linear-gradient(90deg,#f59e0b,#ef4444);border:none;color:#fff;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:800;">🎴 Open Pack (150 🪙)</button></div>
-            <div style="font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:700;">⚽ PENALTI TEPUVCHI (ST):</div>
-            <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;">${mySTs.map(c => `<div onclick="equipCard('${c.id}');renderLineupSelector();" style="min-width:105px;padding:8px;border-radius:10px;cursor:pointer;text-align:center;background:${st.eq_st===c.id?'rgba(0,240,255,0.2)':'rgba(255,255,255,0.05)'};border:1.5px solid ${st.eq_st===c.id?'#00f0ff':'rgba(255,255,255,0.1)'};"><div style="font-weight:900;font-size:15px;color:${c.color};">${c.ovr}</div><div style="font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name}</div><div style="font-size:9px;color:${st.eq_st===c.id?'#00f0ff':'#94a3b8'};margin-top:2px;">${st.eq_st===c.id?'✅ TARKIBDA':'Tanlash'}</div></div>`).join('')}</div>
-            <div style="font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:700;">🧤 DARVOZABON (GK):</div>
-            <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;">${myGKs.map(c => `<div onclick="equipCard('${c.id}');renderLineupSelector();" style="min-width:105px;padding:8px;border-radius:10px;cursor:pointer;text-align:center;background:${st.eq_gk===c.id?'rgba(0,230,118,0.2)':'rgba(255,255,255,0.05)'};border:1.5px solid ${st.eq_gk===c.id?'#00e676':'rgba(255,255,255,0.1)'};"><div style="font-weight:900;font-size:15px;color:${c.color};">${c.ovr}</div><div style="font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name}</div><div style="font-size:9px;color:${st.eq_gk===c.id?'#00e676':'#94a3b8'};margin-top:2px;">${st.eq_gk===c.id?'✅ DARVOZADA':'Tanlash'}</div></div>`).join('')}</div>`;
+            lineupBox.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span style="font-size:10px;font-weight:900;color:var(--cyan);">🎒 TARKIBNI TANLANG</span><button onclick="buyPack('bronze');renderLineupSelector();" style="background:linear-gradient(90deg,#f59e0b,#ef4444);border:none;color:#fff;padding:4px 8px;border-radius:8px;font-size:10px;font-weight:800;">🎴 Pack (150 🪙)</button></div>
+            <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;">${mySTs.map(c => `<div onclick="equipCard('${c.id}');renderLineupSelector();" style="min-width:95px;padding:6px;border-radius:10px;cursor:pointer;text-align:center;background:${st.eq_st===c.id?'rgba(0,240,255,0.2)':'rgba(255,255,255,0.05)'};border:1.5px solid ${st.eq_st===c.id?'#00f0ff':'rgba(255,255,255,0.1)'};"><div style="font-weight:900;font-size:13px;color:${c.color};">⚽ ${c.ovr}</div><div style="font-size:10px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name}</div></div>`).join('')}</div>
+            <div style="display:flex;gap:6px;overflow-x:auto;">${myGKs.map(c => `<div onclick="equipCard('${c.id}');renderLineupSelector();" style="min-width:95px;padding:6px;border-radius:10px;cursor:pointer;text-align:center;background:${st.eq_gk===c.id?'rgba(0,230,118,0.2)':'rgba(255,255,255,0.05)'};border:1.5px solid ${st.eq_gk===c.id?'#00e676':'rgba(255,255,255,0.1)'};"><div style="font-weight:900;font-size:13px;color:${c.color};">🧤 ${c.ovr}</div><div style="font-size:10px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name}</div></div>`).join('')}</div>`;
         }
-        async function openShop() { document.getElementById('m-shop').classList.add('active'); try { const res = await fetch(`${API_URL}/api/config`); const d = await res.json(); document.getElementById('shop-card-num').innerText = d.card; } catch (e) {} }
-        function copyCard() { navigator.clipboard.writeText(document.getElementById('shop-card-num').innerText.replace(/\s/g,'')); alert("✅ Karta nusxalandi!"); }
-        function setBet(v, el) { bet = v; document.querySelectorAll('.bet-chip').forEach(c => c.classList.remove('active')); el.classList.add('active'); }
+
+        function setMode(m, el) {
+            gameMode = m;
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('friend-invite-bar').style.display = (m === 'FRIEND') ? 'block' : 'none';
+        }
+        function setBet(v, el) { bet = v; document.querySelectorAll('.bet').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); document.getElementById('w1').innerText = Math.floor(v * 1.8); }
         function closeM(id) { document.getElementById(id).classList.remove('active'); }
-        function sendReceiptBot() { closeM('m-shop'); if (tg) tg.close(); }
+        function sendReceiptBot() { if (tg) tg.close(); else alert("Botga o‘tib chek yuboring!"); }
         function shareBot() { const u = `https://t.me/share/url?url=${encodeURIComponent("https://t.me/Filmoragames_bot?start=" + tgUser.id)}`; if (tg) tg.openTelegramLink(u); else alert(u); }
-                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         function playSFX(type) {
             if (audioCtx.state === 'suspended') audioCtx.resume();
             const now = audioCtx.currentTime;
@@ -503,7 +527,7 @@
             return new THREE.CanvasTexture(c);
         }
 
-        function buildHuman3D(jerseyColor, shortColor, isKeeper) {
+                function buildHuman3D(jerseyColor, shortColor, isKeeper) {
             const grp = new THREE.Group();
             const skin = new THREE.MeshStandardMaterial({ color: 0xf1c27d }), jMat = new THREE.MeshStandardMaterial({ color: jerseyColor, roughness: 0.5 }), sMat = new THREE.MeshStandardMaterial({ color: shortColor });
             const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.85, 12), skin); legL.position.set(-0.2, 0.42, 0); grp.add(legL);
@@ -527,7 +551,7 @@
             if (oldCanvas) oldCanvas.remove();
             const diveBar = document.createElement('div'); diveBar.id = 'gk-controls';
             diveBar.style.cssText = 'position:absolute;bottom:68px;left:12px;right:12px;display:none;gap:10px;z-index:20;';
-            diveBar.innerHTML = `<button onclick="diveKeeper(-2.3, 0.9)" style="flex:1;padding:16px;border-radius:16px;border:2px solid #00f0ff;background:rgba(15,23,42,0.88);color:#fff;font-weight:900;font-size:15px;">⬅️ CHAPGA</button><button onclick="diveKeeper(0, 0)" style="flex:1;padding:16px;border-radius:16px;border:2px solid #ffcc00;background:rgba(15,23,42,0.88);color:#fff;font-weight:900;font-size:15px;">⬆️ O‘RTAGA</button><button onclick="diveKeeper(2.3, -0.9)" style="flex:1;padding:16px;border-radius:16px;border:2px solid #00f0ff;background:rgba(15,23,42,0.88);color:#fff;font-weight:900;font-size:15px;">O‘NGGA ➡️</button>`;
+            diveBar.innerHTML = `<button onclick="diveKeeper(-2.3, 0.9)" style="flex:1;padding:15px;border-radius:16px;border:2px solid #00f0ff;background:rgba(15,23,42,0.88);color:#fff;font-weight:900;font-size:14px;">⬅️ CHAPGA</button><button onclick="diveKeeper(0, 0)" style="flex:1;padding:15px;border-radius:16px;border:2px solid #ffcc00;background:rgba(15,23,42,0.88);color:#fff;font-weight:900;font-size:14px;">⬆️ O‘RTAGA</button><button onclick="diveKeeper(2.3, -0.9)" style="flex:1;padding:15px;border-radius:16px;border:2px solid #00f0ff;background:rgba(15,23,42,0.88);color:#fff;font-weight:900;font-size:14px;">O‘NGGA ➡️</button>`;
             container.appendChild(diveBar);
 
             scene = new THREE.Scene(); scene.background = new THREE.Color(0x040814); scene.fog = new THREE.FogExp2(0x040814, 0.016);
@@ -578,16 +602,18 @@
                 }
             });
         }
-
-        function launchMatch() {
-            if (st.coins < bet) return alert("Coin yetarli emas!");
-            st.coins -= bet; matchStartTs = Date.now(); closeM('m-setup');
+                function launchMatch() {
+            if (gameMode !== 'FRIEND' && st.coins < bet) return alert("Coin yetarli emas!");
+            if (gameMode !== 'FRIEND') st.coins -= bet;
+            matchStartTs = Date.now(); closeM('m-setup');
             myG = 0; aiG = 0; round = 1; turnPhase = 'KICK'; anim = false;
             const stPool = DB.filter(x => x.role === 'ST'), gkPool = DB.filter(x => x.role === 'GK');
             enemyST = stPool[Math.floor(Math.random() * stPool.length)]; enemyGK = gkPool[Math.floor(Math.random() * gkPool.length)];
-            syncServer("⚽ eFootball Penalti", `-${bet} 🪙`);
-            document.getElementById('hud-pot').innerText = `${Math.floor(bet*1.8)} 🪙`;
-            document.getElementById('hud-sc').innerText = `SIZ 0 : 0 RAQIB`;
+            const names = ["Azizbek_PRO", "Sardor_UZ", "RealMadrid_07", "Bekzod_10", "Jasur_Goal"];
+            onlineRivalName = gameMode === 'ONLINE' ? names[Math.floor(Math.random() * names.length)] : (gameMode === 'FRIEND' ? "2-O‘YINCHI" : "AI BOT");
+            if (gameMode !== 'FRIEND') syncServer(`⚽ Penalti (${gameMode})`, `-${bet} 🪙`);
+            document.getElementById('hud-pot').innerText = gameMode === 'FRIEND' ? "DO‘STONA" : `${Math.floor(bet*1.8)} 🪙`;
+            document.getElementById('hud-sc').innerText = `SIZ 0 : 0 ${onlineRivalName}`;
             document.getElementById('stadium-screen').classList.add('active');
             if (!renderer) init3D(); setupTurnVisuals(); render3DLoop();
         }
@@ -597,18 +623,17 @@
             if (keeper3D) scene.remove(keeper3D); if (striker3D) scene.remove(striker3D);
             const myST = DB.find(x => x.id === st.eq_st) || DB[0], myGK = DB.find(x => x.id === st.eq_gk) || DB.find(x => x.role === 'GK');
             ball3D.position.set(0, 0.32, 5.5);
+            camera.position.set(0, 3.5, 13.2); camera.lookAt(0, 1.3, -4);
             const gkControls = document.getElementById('gk-controls');
             if (turnPhase === 'KICK') {
                 gkControls.style.display = 'none';
                 keeper3D = buildHuman3D(enemyGK.color, '#0f172a', true); keeper3D.position.set(0, 0, -7.7); scene.add(keeper3D);
                 striker3D = buildHuman3D(myST.color, '#ffffff', false); striker3D.position.set(-0.9, 0, 6.7); scene.add(striker3D);
-                camera.position.set(0, 3.5, 13.2); camera.lookAt(0, 1.3, -4);
                 document.getElementById('hud-msg').innerText = `⚽ ${round}-RAUND: ${myST.name} tepadi (${enemyGK.name} darvozada)!`;
             } else {
                 gkControls.style.display = 'flex';
                 keeper3D = buildHuman3D(myGK.color, '#0f172a', true); keeper3D.position.set(0, 0, -7.7); scene.add(keeper3D);
-                striker3D = buildHuman3D(enemyST.color, '#1e293b', false); striker3D.position.set(-0.8, 0, 6.6); scene.add(striker3D);
-                camera.position.set(0, 2.5, -10.8); camera.lookAt(0, 1.2, 4);
+                striker3D = buildHuman3D(enemyST.color, '#1e293b', false); striker3D.position.set(-0.9, 0, 6.7); scene.add(striker3D);
                 document.getElementById('hud-msg').innerText = `🧤 TO‘SING! ${enemyST.name} tepmoqda — Chap, O‘rta yoki O‘ngni bosing!`;
             }
             keeperTargetX = 0; keeperTargetRot = 0;
@@ -642,19 +667,23 @@
                 if (saved) { playSFX('goal'); goalCelebration = 90; document.getElementById('hud-msg').innerText = `🔥 SEYV! ${myGK.name} TO‘PNI QAYTARDI!`; }
                 else { aiG++; playSFX('miss'); netRipple = 1.0; hitPoint3D.copy(ball3D.position); document.getElementById('hud-msg').innerText = `😔 GOL O‘TKAZIB YUBORDINGIZ...`; }
             }
-            document.getElementById('hud-sc').innerText = `SIZ ${myG} : ${aiG} RAQIB`;
+            document.getElementById('hud-sc').innerText = `SIZ ${myG} : ${aiG} ${onlineRivalName}`;
             setTimeout(() => {
                 if (turnPhase === 'KICK') { turnPhase = 'SAVE'; setupTurnVisuals(); }
                 else {
                     if (round >= 5 && myG !== aiG) {
                         const dur = Math.max(15, Math.floor((Date.now() - matchStartTs)/1000));
-                        st.play_seconds += dur; st.game_stats["Penalti eFootball 3D"] = (st.game_stats["Penalti eFootball 3D"] || 0) + dur;
-                        const win = Math.floor(bet*1.8);
-                        if (myG > aiG) {
-                            st.coins += win; st.wins++; st.streak++; if (st.streak > st.max_streak) st.max_streak = st.streak;
-                            const pts = Math.max(20, Math.floor(bet / 8)); st.weekly_pts += pts; st.total_pts += pts;
-                            syncServer("🏆 Penalti 3D g‘alaba", `+${win} 🪙`); alert(`🏆 G‘ALABA (${myG}:${aiG})! +${win} Coin va +${pts} ochko!`);
-                        } else { st.losses++; st.streak = 0; syncServer("😔 Penalti 3D mag‘lubiyat", "0 🪙"); alert(`😔 Mag‘lubiyat (${myG}:${aiG})`); }
+                        st.play_seconds += dur; st.game_stats["Penalti 3D"] = (st.game_stats["Penalti 3D"] || 0) + dur;
+                        if (gameMode === 'FRIEND') {
+                            alert(myG > aiG ? `🏆 1-O‘YINCHI G‘OLIB (${myG}:${aiG})!` : `🏆 2-O‘YINCHI G‘OLIB (${aiG}:${myG})!`);
+                        } else {
+                            const win = Math.floor(bet*1.8);
+                            if (myG > aiG) {
+                                st.coins += win; st.wins++; st.streak++; if (st.streak > st.max_streak) st.max_streak = st.streak;
+                                const pts = Math.max(20, Math.floor(bet / 8)); st.weekly_pts += pts; st.total_pts += pts;
+                                syncServer(`🏆 Penalti (${gameMode})`, `+${win} 🪙`); alert(`🏆 G‘ALABA (${myG}:${aiG})! +${win} Coin va +${pts} ochko!`);
+                            } else { st.losses++; st.streak = 0; syncServer(`😔 Penalti (${gameMode})`, "0 🪙"); alert(`😔 Mag‘lubiyat (${myG}:${aiG})`); }
+                        }
                         quitMatch(); loadServer();
                     } else { round++; turnPhase = 'KICK'; setupTurnVisuals(); }
                 }
@@ -674,7 +703,7 @@
                 ball3D.position.y = THREE.MathUtils.lerp(shotStart.y, shotEnd.y, p) + Math.sin(p * Math.PI) * 0.65;
                 ball3D.position.z = THREE.MathUtils.lerp(shotStart.z, shotEnd.z, p);
                 ball3D.rotation.y += shotCurveX * 0.28; ball3D.rotation.x -= 0.38;
-                if (turnPhase === 'KICK') camera.position.z = 13.2 - p * 2.2;
+                camera.position.z = 13.2 - p * 2.2;
                 if (p >= 1) finish3DShot();
             }
             const pos = netMesh.geometry.attributes.position;
