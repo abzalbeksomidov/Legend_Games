@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Filmora Games — PRO (14 O‘yin + Do‘kon)</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --bg: #07090e; --surface: #111622; --surface-2: #192132;
+            --cyan: #00f0ff; --purple: #8a2be2; --gold: #ffcc00;
+            --green: #00e676; --red: #ff2a55; --text: #f4f7fc; --muted: #7f8ea3;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
+        body { background: radial-gradient(circle at top, #121a2e 0%, var(--bg) 60%); color: var(--text); padding-bottom: 85px; overflow-x: hidden; min-height: 100vh; }
+        .header {
+            display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;
+            background: rgba(11, 15, 25, 0.92); position: sticky; top: 0; z-index: 100;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.15); backdrop-filter: blur(14px);
+        }
+        .user-box { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .avatar {
+            width: 40px; height: 40px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--cyan), var(--purple));
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 18px; box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+        .wallet {
+            display: flex; align-items: center; gap: 8px; background: linear-gradient(90deg, #1d2436, #131824);
+            padding: 6px 12px; border-radius: 14px; border: 1px solid rgba(255, 204, 0, 0.4);
+        }
+        .coin-num { color: var(--gold); font-weight: 900; font-size: 15px; }
+        .plus-btn { background: linear-gradient(135deg, var(--gold), #ff9500); color: #000; border: none; width: 24px; height: 24px; border-radius: 8px; font-weight: 900; font-size: 16px; cursor: pointer; }
+        .section { display: none; padding: 16px; animation: slideUp 0.25s ease-out; }
+        .section.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hero {
+            background: linear-gradient(135deg, #1a1040 0%, #092c48 55%, #071921 100%);
+            border-radius: 20px; padding: 18px; margin-bottom: 18px; border: 1px solid rgba(0, 240, 255, 0.35);
+        }
+        .hero h2 { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
+        .hero p { font-size: 12px; color: #b0c4de; margin-bottom: 14px; }
+        .cta-btn {
+            background: linear-gradient(90deg, var(--cyan), #0088ff); color: #000; border: none;
+            padding: 12px 18px; border-radius: 12px; font-weight: 900; font-size: 13px; cursor: pointer;
+        }
+        .sec-head { font-size: 15px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .g-card {
+            background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 100%);
+            border-radius: 18px; padding: 14px 12px; border: 1px solid rgba(0, 230, 118, 0.35); position: relative; cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .g-card:active { transform: scale(0.97); }
+        .g-badge { position: absolute; top: 10px; right: 10px; font-size: 9px; font-weight: 900; padding: 3px 7px; border-radius: 6px; background: var(--green); color: #000; }
+        .g-icon { font-size: 32px; margin-bottom: 6px; }
+        .g-title { font-weight: 800; font-size: 14px; margin-bottom: 3px; }
+        .g-desc { font-size: 11px; color: var(--muted); }
+        .g-skin-tag { font-size: 10px; color: var(--gold); margin-top: 6px; font-weight: 700; }
+
+        .lb-tabs { display: flex; gap: 8px; margin-bottom: 14px; background: var(--surface); padding: 5px; border-radius: 14px; }
+        .lb-tab { flex: 1; text-align: center; padding: 9px; border-radius: 10px; font-size: 12px; font-weight: 800; color: var(--muted); cursor: pointer; }
+        .lb-tab.active { background: var(--cyan); color: #000; }
+        .prize-banner { background: linear-gradient(135deg, #3b2606, #1c150a); border: 1px solid var(--gold); border-radius: 16px; padding: 12px; margin-bottom: 14px; font-size: 12px; }
+        .prize-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 8px; text-align: center; }
+        .p-pill { background: rgba(0,0,0,0.5); padding: 6px 2px; border-radius: 8px; font-weight: 800; font-size: 10px; color: var(--gold); }
+        .lb-row { display: flex; align-items: center; justify-content: space-between; background: var(--surface); padding: 11px 14px; border-radius: 14px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.05); }
+        .lb-row.me { border-color: var(--cyan); background: rgba(0, 240, 255, 0.08); }
+
+        .prof-hero { background: linear-gradient(145deg, #1b2438, #0f1420); border-radius: 20px; padding: 18px; border: 1px solid rgba(0,240,255,0.25); margin-bottom: 16px; display: flex; align-items: center; gap: 14px; }
+        .prof-ava { width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, var(--gold), var(--red)); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; }
+        .rank-tag { display: inline-block; background: rgba(255,204,0,0.15); color: var(--gold); border: 1px solid var(--gold); padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 800; margin-top: 4px; }
+        .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+        .stat-box { background: var(--surface); padding: 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); }
+        .stat-lbl { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+        .stat-val { font-size: 17px; font-weight: 900; color: #fff; }
+        .ach-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+        .ach-badge { min-width: 115px; background: var(--surface); border-radius: 14px; padding: 10px; text-align: center; border: 1px solid rgba(255,255,255,0.08); opacity: 0.4; font-size: 12px; font-weight: 800; }
+        .ach-badge.unlocked { opacity: 1; border-color: var(--green); background: rgba(0,230,118,0.08); }
+
+        .packs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+        .pack { background: linear-gradient(180deg, #1e273b 0%, #101520 100%); border-radius: 16px; padding: 12px 6px; text-align: center; border: 1px solid rgba(255,255,255,0.12); cursor: pointer; }
+        .pack.gold { border-color: var(--gold); }
+        .pack.goat { border-color: var(--red); }
+        .filter-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 12px; }
+        .fpill { padding: 7px 12px; border-radius: 10px; background: var(--surface); border: 1px solid rgba(255,255,255,0.08); font-size: 11px; font-weight: 800; white-space: nowrap; cursor: pointer; color: var(--muted); }
+        .fpill.active { background: var(--cyan); color: #000; border-color: var(--cyan); }
+        .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .fut-card { border-radius: 16px; padding: 14px 10px; position: relative; text-align: center; background: linear-gradient(145deg, #1f293d, #111622); border: 2px solid #33415c; cursor: pointer; }
+        .fut-card.equipped { border-color: var(--green); box-shadow: 0 0 14px rgba(0, 230, 118, 0.25); }
+        .fut-ovr { font-size: 20px; font-weight: 900; }
+        .eq-btn { width: 100%; padding: 8px; border-radius: 10px; border: none; font-weight: 800; font-size: 11px; cursor: pointer; background: rgba(255,255,255,0.12); color: #fff; margin-top: 8px; }
+        .eq-btn.active { background: var(--green); color: #000; }
+        .eq-btn.buy { background: linear-gradient(90deg, var(--gold), #ff9500); color: #000; }
+
+        .row-box { background: var(--surface); border-radius: 16px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,255,255,0.06); }
+        .act-btn { background: linear-gradient(90deg, var(--cyan), #0099ff); color: #000; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 900; font-size: 12px; cursor: pointer; }
+        .card-box { background: linear-gradient(135deg, #16243d, #0e1524); border: 1px solid var(--cyan); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+        .promo-row { display: flex; gap: 8px; margin-bottom: 16px; }
+        .promo-in { flex: 1; background: var(--surface); border: 1px solid rgba(0,240,255,0.25); color: #fff; padding: 12px; border-radius: 12px; font-weight: 700; outline: none; text-transform: uppercase; }
+
+        .nav-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 70px; background: rgba(11, 15, 25, 0.96); border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-around; align-items: center; z-index: 100; }
+        .nav-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: 10px; font-weight: 700; cursor: pointer; }
+        .nav-btn.active { color: var(--cyan); }
+
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+        .modal.active { display: flex; }
+        .m-box { background: #141b29; width: 100%; max-width: 400px; border-radius: 22px; padding: 18px; border: 1px solid rgba(0,240,255,0.25); position: relative; max-height: 90vh; overflow-y: auto; }
+        .m-close { position: absolute; top: 12px; right: 16px; font-size: 24px; color: var(--muted); cursor: pointer; }
+        .bets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+        .bet { background: #1e273b; border: 2px solid transparent; padding: 9px 4px; border-radius: 10px; font-weight: 900; font-size: 11px; text-align: center; cursor: pointer; }
+        .bet.selected { border-color: var(--gold); color: var(--gold); }
+        .modes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+        .mode-btn { background: #1e273b; border: 2px solid transparent; padding: 10px 4px; border-radius: 12px; font-weight: 800; font-size: 11px; text-align: center; cursor: pointer; color: #fff; }
+        .mode-btn.selected { border-color: var(--cyan); background: rgba(0, 240, 255, 0.14); color: var(--cyan); }
+        .m-play { width: 100%; padding: 13px; border-radius: 12px; border: none; font-weight: 900; font-size: 14px; margin-top: 8px; cursor: pointer; display: flex; justify-content: space-between; }
+
+        /* FULLSCREEN STADIUM & UNIVERSAL GAME ARENA */
+        #stadium-screen, #arena-screen { display: none; position: fixed; inset: 0; background: #040814; z-index: 300; flex-direction: column; }
+        #stadium-screen.active, #arena-screen.active { display: flex; }
+        .hud-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(0,0,0,0.82); position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .hud-score { background: rgba(15, 23, 42, 0.9); border: 1px solid var(--gold); padding: 6px 14px; border-radius: 12px; font-weight: 900; font-size: 14px; color: var(--gold); }
+        #penalty-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+        .hud-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); border: 1px solid rgba(0,240,255,0.4); padding: 9px 16px; border-radius: 20px; font-size: 11px; font-weight: 800; color: var(--cyan); white-space: nowrap; z-index: 15; pointer-events: none; }
+        #arena-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
+        .board-grid { display: grid; gap: 3px; background: #0f172a; padding: 6px; border-radius: 14px; border: 2px solid var(--cyan); }
+        .cell-btn { display: flex; align-items: center; justify-content: center; font-weight: 900; border-radius: 6px; cursor: pointer; }
+        .g-btn { background: linear-gradient(90deg, var(--cyan), #0088ff); color: #000; border: none; padding: 11px 18px; border-radius: 12px; font-weight: 900; font-size: 13px; cursor: pointer; margin: 4px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="user-box" onclick="goTab('profile', document.getElementById('nav-prof'))">
+            <div class="avatar" id="u-ava">A</div>
+            <div>
+                <div style="font-weight:900;font-size:14px;" id="u-name">O‘yinchi</div>
+                <div style="font-size:10px;color:var(--cyan);font-weight:700;" id="u-card">⚽ Shomurodov | 🧤 Yusupov</div>
+            </div>
+        </div>
+        <div class="wallet">
+            <span>🪙</span><span class="coin-num" id="u-coins">350</span>
+            <button class="plus-btn" onclick="goTab('shop', document.getElementById('nav-shop'))">+</button>
+        </div>
+    </div>
+
+    <!-- 1. BARCHA 14 O'YIN -->
+    <div id="tab-games" class="section active">
+        <div class="hero">
+            <h2>⚡ FILMORA GAMES PRO</h2>
+            <p>14 ta jonli o‘yin, har bir o‘yin uchun maxsus ekipirovkalar, AI, Onlayn va Do‘st bilan duel!</p>
+            <button class="cta-btn" onclick="openGameSetup(0)">⚽ Penalti eFootball 3D</button>
+        </div>
+        <div class="sec-head"><span>🎮 Barcha O‘yinlar (14/14 LIVE)</span><span style="font-size:12px;color:var(--green);">● Faol</span></div>
+        <div class="games-grid" id="g-grid"></div>
+    </div>
+
+    <!-- 2. REYTING TOP-5 -->
+    <div id="tab-rank" class="section">
+        <div class="prize-banner">
+            <div style="font-weight:900;color:var(--gold);">🏆 HAFTALIK TOP-5 SOVG‘A FONDI (Yakshanba 23:59)</div>
+            <div class="prize-grid">
+                <div class="p-pill">🥇1-o‘rin<br>15,000</div><div class="p-pill">🥈2-o‘rin<br>10,000</div>
+                <div class="p-pill">🥉3-o‘rin<br>5,000</div><div class="p-pill">🏅4-o‘rin<br>2,500</div><div class="p-pill">🏅5-o‘rin<br>1,000</div>
+            </div>
+        </div>
+        <div class="lb-tabs">
+            <div class="lb-tab active" id="lbt-w" onclick="switchLB('weekly')">📅 Haftalik Reyting</div>
+            <div class="lb-tab" id="lbt-a" onclick="switchLB('alltime')">🌍 Umumiy Reyting</div>
+        </div>
+        <div id="lb-list"></div>
+    </div>
+
+    <!-- 3. INVENTOR VA DONAT SKINLAR -->
+    <div id="tab-packs" class="section">
+        <div class="sec-head"><span>🎁 Futbol Yulduzlari Paklari (130+)</span></div>
+        <div class="packs-row">
+            <div class="pack" onclick="buyPack('bronze')"><div style="font-size:26px;">📦</div><div style="font-size:12px;font-weight:800;margin:4px 0;">Oddiy Pak</div><div style="font-size:11px;color:var(--gold);font-weight:900;">150 🪙</div></div>
+            <div class="pack gold" onclick="buyPack('gold')"><div style="font-size:26px;">👑</div><div style="font-size:12px;font-weight:800;margin:4px 0;">Oltin (91+)</div><div style="font-size:11px;color:var(--gold);font-weight:900;">500 🪙</div></div>
+            <div class="pack goat" onclick="buyPack('goat')"><div style="font-size:26px;">🔥</div><div style="font-size:12px;font-weight:800;margin:4px 0;">GOAT (96+)</div><div style="font-size:11px;color:var(--gold);font-weight:900;">1 500 🪙</div></div>
+        </div>
+        <div class="sec-head"><span>🛒 O‘yinlar Uchun Ekipirovka & Skinlar</span><span style="font-size:11px;color:var(--cyan);" id="c-count"></span></div>
+        <div class="filter-pills" id="inv-filters"></div>
+        <div class="cards-grid" id="inv-grid"></div>
+    </div>
+
+    <!-- 4. DO'KON VA BONUS -->
+    <div id="tab-shop" class="section">
+        <div class="sec-head"><span>💳 O‘zbekcha So‘m Orqali Coin Olish</span></div>
+        <div class="card-box">
+            <div style="font-size:11px;color:var(--cyan);margin-bottom:4px;">TO‘LOV UCHUN KARTA RAQAMI:</div>
+            <div style="font-size:16px;font-weight:900;letter-spacing:0.5px;margin-bottom:10px;" id="admin-card">Yuklanmoqda...</div>
+            <button class="cta-btn" style="width:100%;" onclick="sendReceiptBot()">📸 To‘lov chekini botga yuborish</button>
+        </div>
+        <div class="row-box"><div><h4>🪙 3 000 Coin</h4><span style="font-size:12px;color:var(--green);">5 000 so‘m</span></div><button class="act-btn" onclick="sendReceiptBot()">Sotib olish</button></div>
+        <div class="row-box" style="border-color:var(--gold);"><div><h4>🔥 10 000 Coin</h4><span style="font-size:12px;color:var(--gold);">15 000 so‘m (Mashhur)</span></div><button class="act-btn" style="background:var(--gold);" onclick="sendReceiptBot()">Sotib olish</button></div>
+        <div class="row-box"><div><h4>👑 30 000 Coin</h4><span style="font-size:12px;color:var(--green);">40 000 so‘m</span></div><button class="act-btn" onclick="sendReceiptBot()">Sotib olish</button></div>
+        <div class="sec-head" style="margin-top:16px;"><span>🎟 Promokod Kiritish</span></div>
+        <div class="promo-row"><input type="text" id="p-in" class="promo-in" placeholder="KODNI YOZING"><button class="act-btn" onclick="usePromo()">OK</button></div>
+        <div class="sec-head"><span>📢 Kanallar va Bonuslar</span></div>
+        <div id="channels-list"></div>
+        <div class="row-box"><div><h4>🤝 Do‘st taklif qilish</h4><span style="font-size:12px;color:var(--gold);">Har bir do‘stga +300 🪙</span></div><button class="act-btn" onclick="shareBot()">Ulashish</button></div>
+    </div>
+
+    <!-- 5. MUKAMMAL PROFIL -->
+    <div id="tab-profile" class="section">
+        <div class="prof-hero">
+            <div class="prof-ava" id="p-ava">A</div>
+            <div>
+                <div style="font-size:18px;font-weight:900;" id="p-name">O‘yinchi</div>
+                <div style="font-size:12px;color:var(--muted);" id="p-id">ID: 000000</div>
+                <div class="rank-tag" id="p-rank">🥉 Bronza Liga</div>
+            </div>
+        </div>
+        <div class="stat-grid">
+            <div class="stat-box"><div class="stat-lbl">⏱ Jami o‘yin vaqti</div><div class="stat-val" id="st-time">0 daq</div></div>
+            <div class="stat-box"><div class="stat-lbl">🔥 Eng ko‘p o‘ynalgan</div><div class="stat-val" style="font-size:13px;color:var(--cyan);" id="st-fav">Penalti 3D</div></div>
+            <div class="stat-box"><div class="stat-lbl">📊 G‘alabalar (Win Rate)</div><div class="stat-val" style="color:var(--green);" id="st-wr">0% (0/0)</div></div>
+            <div class="stat-box"><div class="stat-lbl">⚡ Maks. g‘alaba seriyasi</div><div class="stat-val" style="color:var(--gold);" id="st-str">0 ta</div></div>
+        </div>
+        <div class="sec-head"><span>🏅 Yutuqlar (Achievements)</span></div>
+        <div class="ach-row" id="ach-row"></div>
+        <div class="sec-head"><span>📜 So‘nggi Tranzaksiyalar</span></div>
+        <div id="tx-list"></div>
+    </div>
+
+    <div class="nav-bar">
+        <div class="nav-btn active" onclick="goTab('games',this)"><span style="font-size:19px;">🎮</span><span>O‘yinlar</span></div>
+        <div class="nav-btn" onclick="goTab('rank',this)"><span style="font-size:19px;">🏆</span><span>Reyting</span></div>
+        <div class="nav-btn" onclick="goTab('packs',this)"><span style="font-size:19px;">🛒</span><span>Inventor</span></div>
+        <div class="nav-btn" id="nav-shop" onclick="goTab('shop',this)"><span style="font-size:19px;">💳</span><span>Do‘kon</span></div>
+        <div class="nav-btn" id="nav-prof" onclick="goTab('profile',this)"><span style="font-size:19px;">👤</span><span>Profilim</span></div>
+    </div>
+
+    <!-- UNIVERSAL O'YIN SOZLAMALARI & EKIPIROVKA TANLASH -->
+    <div class="modal" id="m-setup">
+        <div class="m-box">
+            <span class="m-close" onclick="closeM('m-setup')">&times;</span>
+            <h3 id="setup-title">⚽ Penalti eFootball 3D</h3>
+            <div id="sub-wall"></div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:8px;font-weight:700;">🎮 REJIMNI TANLANG:</div>
+            <div class="modes-grid">
+                <div class="mode-btn selected" onclick="setMode('AI',this)">🤖 AI Bot</div>
+                <div class="mode-btn" onclick="setMode('ONLINE',this)">🌍 Onlayn</div>
+                <div class="mode-btn" onclick="setMode('FRIEND',this)">🤝 Do‘st bilan</div>
+            </div>
+            <div id="friend-invite-bar" style="display:none;margin-bottom:8px;">
+                <button onclick="shareBot()" style="width:100%;padding:8px;border-radius:10px;border:1px dashed var(--cyan);background:rgba(0,240,255,0.1);color:var(--cyan);font-size:11px;font-weight:800;">📨 Telegram orqali do‘stni chaqirish (yoki 1 telefonda 2 kishi)</button>
+            </div>
+            <div style="font-size:11px;color:#94a3b8;font-weight:700;">💰 STAVKA MIQDORI:</div>
+            <div class="bets">
+                <div class="bet selected" onclick="setBet(100,this)">100 🪙</div>
+                <div class="bet" onclick="setBet(500,this)">500 🪙</div>
+                <div class="bet" onclick="setBet(1000,this)">1 000 🪙</div>
+                <div class="bet" onclick="setBet(5000,this)">5 000 🪙</div>
+            </div>
+            <div id="game-gear-box"></div>
+            <button class="m-play" id="btn-start-match" style="background:var(--cyan);color:#000;" onclick="startSelectedGame()"><span>🚀 O‘yinni Boshlash</span><span>+<b id="w1">180</b> 🪙</span></button>
+        </div>
+    </div>
+
+    <!-- 3D PENALTI STADIONI -->
+    <div id="stadium-screen">
+        <div class="hud-top">
+            <button onclick="quitStadium()" style="background:var(--red);color:#fff;border:none;padding:7px 14px;border-radius:10px;font-weight:800;">Chiqish</button>
+            <div class="hud-score" id="hud-sc">SIZ 0 : 0 RAQIB</div>
+            <div style="font-size:12px;color:var(--gold);font-weight:800;" id="hud-pot">180 🪙</div>
+        </div>
+        <canvas id="penalty-canvas"></canvas>
+        <div class="hud-hint" id="hud-msg">👆 CHAPGA, TO‘G‘RIGA YOKI O‘NGGA SVAYP QILING!</div>
+    </div>
+
+    <!-- QOLGAN 13 TA O'YIN UCHUN UNIVERSAL 2D/CANVAS ARENA -->
+    <div id="arena-screen">
+        <div class="hud-top">
+            <button onclick="quitArena()" style="background:var(--red);color:#fff;border:none;padding:7px 14px;border-radius:10px;font-weight:800;">Chiqish</button>
+            <div class="hud-score" id="ar-sc">SIZ 0 : 0 RAQIB</div>
+            <div style="font-size:12px;color:var(--gold);font-weight:800;" id="ar-pot">180 🪙</div>
+        </div>
+        <div id="arena-body"></div>
+    </div>
+
+    <script>
+        const API_URL = "https://legend-games-bot.onrender.com";
+        const tg = window.Telegram?.WebApp; if (tg) { tg.expand(); tg.ready(); }
+        const tgUser = tg?.initDataUnsafe?.user || { id: 999999, first_name: "Mehmon", username: "" };
+
+        const GAMES = [
+            { id: 'penalty', name: 'Penalti 3D', icon: '⚽', desc: '3 yo‘nalishli svayp va 130+ yulduz', cat: 'football' },
+            { id: 'billiard', name: '8-Ball Bilyard', icon: '🎱', desc: 'Kiy va bilyard stollari fizikasi', cat: 'billiard' },
+            { id: 'tennis', name: 'Stol Tennisi', icon: '🏓', desc: 'Maxsus raketkalar bilan Ping-Pong', cat: 'tennis' },
+            { id: 'battleship', name: 'Dengiz Jangi', icon: '🚢', desc: 'Harbiy kemalar va linkorlar', cat: 'ship' },
+            { id: 'chess', name: 'Shaxmat Blitz', icon: '♟️', desc: 'Qirollik shaxmat toshlari', cat: 'board' },
+            { id: 'checkers', name: 'Rus Shashkasi', icon: '⚫', desc: 'Klassik va oltin shashka', cat: 'board' },
+            { id: 'hockey', name: 'Air Hockey', icon: '🏒', desc: 'Neon bitlar va shayba', cat: 'hockey' },
+            { id: 'uno', name: 'UNO Klassik', icon: '🃏', desc: 'Maxsus karta kolodalari', cat: 'cards' },
+            { id: 'durak', name: 'Durak Onlayn', icon: '♠️', desc: 'Tuzlar va oltin kartalar', cat: 'cards' },
+            { id: 'ludo', name: 'Jumanji / Ludo', icon: '🎲', desc: 'Sehrli zarik va poyga', cat: 'dice' },
+            { id: 'narda', name: 'Narda', icon: '🪵', desc: 'Sharqona taxta va zarik', cat: 'dice' },
+            { id: 'xo', name: 'X-O (Tic-Tac)', icon: '❌', desc: 'Neon belgi va strategiya', cat: 'arcade' },
+            { id: 'g2048', name: '2048 Battle', icon: '🔢', desc: 'Kim tezroq 2048 yig‘adi', cat: 'arcade' },
+            { id: 'quiz', name: 'Tezkor Viktorina', icon: '🧠', desc: 'Intellektual savol-javob', cat: 'arcade' }
+        ];
+
+        // HAR BIR O'YIN UCHUN DONAT SKINLAR VA EKIPIROVKALAR
+        const GEAR_ITEMS = [
+            // Bilyard kiylari va stollari
+            { id: 'bil_def', cat: 'billiard', slot: 'cue', name: 'Yog‘och Kiy', icon: '🥢', price: 0, bonus: 'Standart', color: '#94a3b8', val: '#d97706' },
+            { id: 'bil_carbon', cat: 'billiard', slot: 'cue', name: 'Karbon Pro Kiy', icon: '🦯', price: 600, bonus: '+15% Kuch', color: '#00f0ff', val: '#00f0ff' },
+            { id: 'bil_dragon', cat: 'billiard', slot: 'cue', name: 'Oltin Ajdar Kiyi', icon: '🐉', price: 2000, bonus: '+30% Aniqlik', color: '#ffcc00', val: '#ffcc00' },
+            { id: 'bil_tbl_grn', cat: 'billiard', slot: 'table', name: 'Klassik Yashil Stol', icon: '🟩', price: 0, bonus: 'Standart', color: '#22c55e', val: '#15803d' },
+            { id: 'bil_tbl_blu', cat: 'billiard', slot: 'table', name: 'Turnir Ko‘k Stoli', icon: '🟦', price: 1200, bonus: 'Tez sirt', color: '#38bdf8', val: '#0369a1' },
+            { id: 'bil_tbl_red', cat: 'billiard', slot: 'table', name: 'VIP Qirollik Stoli', icon: '🟥', price: 2500, bonus: 'VIP Liga', color: '#f43f5e', val: '#881337' },
+            // Stol tennisi raketkalari
+            { id: 'ten_def', cat: 'tennis', slot: 'racket', name: 'Oddiy Raketka', icon: '🏓', price: 0, bonus: 'Standart', color: '#94a3b8', val: '#ef4444' },
+            { id: 'ten_cyan', cat: 'tennis', slot: 'racket', name: 'Neon Plazma Raketka', icon: '⚡', price: 700, bonus: '+20% Tezlik', color: '#00f0ff', val: '#00f0ff' },
+            { id: 'ten_gold', cat: 'tennis', slot: 'racket', name: 'Chempion Oltin Raketka', icon: '👑', price: 1800, bonus: '+35% Zarba', color: '#ffcc00', val: '#ffcc00' },
+            // Dengiz jangi qayiq va kemalari
+            { id: 'shp_def', cat: 'ship', slot: 'fleet', name: 'Oddiy Katerlar', icon: '🚤', price: 0, bonus: 'Standart', color: '#94a3b8', val: '#38bdf8' },
+            { id: 'shp_war', cat: 'ship', slot: 'fleet', name: 'Kreyser Floti', icon: '⛴️', price: 900, bonus: 'Zirhli', color: '#00f0ff', val: '#00e676' },
+            { id: 'shp_pir', cat: 'ship', slot: 'fleet', name: 'Qaroqchilar Linkori', icon: '🏴‍☠️', price: 2200, bonus: 'Afsonaviy', color: '#ffcc00', val: '#ffcc00' },
+            // Shaxmat & Shashka taxtalari
+            { id: 'brd_def', cat: 'board', slot: 'board', name: 'Klassik Taxta', icon: '♟️', price: 0, bonus: 'Standart', color: '#94a3b8', val: '#cbd5e1' },
+            { id: 'brd_eme', cat: 'board', slot: 'board', name: 'Zumrad Marmar', icon: '💎', price: 800, bonus: 'VIP Dizayn', color: '#00e676', val: '#10b981' },
+            { id: 'brd_gld', cat: 'board', slot: 'board', name: 'Oltin Qirollik', icon: '👑', price: 2000, bonus: 'Grandmaster', color: '#ffcc00', val: '#f59e0b' },
+            // Air Hockey bitlari
+            { id: 'hck_def', cat: 'hockey', slot: 'mallet', name: 'Qizil Bit', icon: '🔴', price: 0, bonus: 'Standart', color: '#ef4444', val: '#ef4444' },
+            { id: 'hck_lzr', cat: 'hockey', slot: 'mallet', name: 'Lazer Bit', icon: '💠', price: 850, bonus: 'Kuchli zarba', color: '#00f0ff', val: '#00f0ff' },
+            // UNO & Durak kartalari
+            { id: 'crd_def', cat: 'cards', slot: 'deck', name: 'Klassik Koloda', icon: '🃏', price: 0, bonus: 'Standart', color: '#94a3b8', val: '#1e293b' },
+            { id: 'crd_vip', cat: 'cards', slot: 'deck', name: 'Oltin Kazino Koloda', icon: '👑', price: 1100, bonus: 'VIP Karta', color: '#ffcc00', val: '#78350f' },
+            // Ludo & Narda zariklari
+            { id: 'dic_def', cat: 'dice', slot: 'dice', name: 'Oq Zarik', icon: '🎲', price: 0, bonus: 'Standart', color: '#f8fafc', val: '#ffffff' },
+            { id: 'dic_rub', cat: 'dice', slot: 'dice', name: 'Yoqut Zarik', icon: '♦️', price: 950, bonus: 'Omadli zarik', color: '#ff2a55', val: '#ff2a55' },
+            // X-O, 2048, Viktorina
+            { id: 'arc_def', cat: 'arcade', slot: 'theme', name: 'Klassik Neon', icon: '✨', price: 0, bonus: 'Standart', color: '#00f0ff', val: '#00f0ff' },
+            { id: 'arc_gld', cat: 'arcade', slot: 'theme', name: 'Kiber Oltin', icon: '🌟', price: 1000, bonus: 'Pro Effekt', color: '#ffcc00', val: '#ffcc00' }
+        ];
+
+        const STRIKERS_RAW = [
+            "Lionel Messi|99|GOAT|#00f0ff", "Cristiano Ronaldo|99|GOAT|#ffcc00", "Pelé|99|GOAT|#00e676", "Diego Maradona|99|GOAT|#38bdf8",
+            "Zinedine Zidane|97|ICON|#a855f7", "Ronaldo Nazário|98|ICON|#facc15", "Ronaldinho|97|ICON|#fb923c", "Thierry Henry|96|ICON|#ef4444",
+            "Johan Cruyff|97|ICON|#f97316", "Marco van Basten|96|ICON|#fb7185", "David Beckham|95|ICON|#e2e8f0", "Roberto Carlos|95|ICON|#eab308",
+            "Kaká|95|ICON|#dc2626", "Wayne Rooney|94|ICON|#ef4444", "Didier Drogba|94|ICON|#3b82f6", "Zlatan Ibrahimović|95|ICON|#ec4899",
+            "Kylian Mbappé|96|STAR|#38bdf8", "Erling Haaland|96|STAR|#60a5fa", "Vinícius Júnior|95|STAR|#facc15", "Lamine Yamal|94|STAR|#f43f5e",
+            "Jude Bellingham|95|STAR|#e2e8f0", "Harry Kane|95|STAR|#ef4444", "Robert Lewandowski|94|STAR|#dc2626", "Mohamed Salah|94|STAR|#ef4444",
+            "Kevin De Bruyne|94|STAR|#38bdf8", "Neymar Jr|94|STAR|#facc15", "Antoine Griezmann|92|STAR|#3b82f6", "Son Heung-min|92|STAR|#f8fafc",
+            "Bukayo Saka|92|STAR|#ef4444", "Phil Foden|92|STAR|#38bdf8", "Rodri|93|STAR|#0ea5e9", "Lautaro Martínez|92|STAR|#3b82f6",
+            "Julián Álvarez|91|STAR|#ef4444", "Cole Palmer|91|STAR|#3b82f6", "Florian Wirtz|92|STAR|#ef4444", "Jamal Musiala|92|STAR|#dc2626",
+            "Bruno Fernandes|91|STAR|#ef4444", "Martin Ødegaard|91|STAR|#ef4444", "Rafael Leão|91|STAR|#dc2626", "Victor Osimhen|91|STAR|#eab308",
+            "Khvicha Kvaratskhelia|91|STAR|#38bdf8", "Bernardo Silva|91|STAR|#38bdf8", "Pedri|91|STAR|#3b82f6", "Gavi|89|PRO|#3b82f6",
+            "Raphinha|91|STAR|#facc15", "Rodrygo|91|STAR|#f8fafc", "Endrick|88|PRO|#facc15", "Arda Güler|89|PRO|#ef4444",
+            "Federico Valverde|92|STAR|#f8fafc", "Eduardo Camavinga|89|PRO|#f8fafc", "Aurélien Tchouaméni|89|PRO|#f8fafc", "Luka Modrić|93|ICON|#ef4444",
+            "Toni Kroos|93|ICON|#f8fafc", "Karim Benzema|94|ICON|#facc15", "Luis Suárez|94|ICON|#38bdf8", "Gareth Bale|93|ICON|#ef4444",
+            "Sergio Agüero|93|ICON|#38bdf8", "Ángel Di María|92|STAR|#38bdf8", "Paulo Dybala|90|PRO|#ef4444", "Dušan Vlahović|89|PRO|#f8fafc",
+            "Marcus Rashford|89|PRO|#ef4444", "Alexander Isak|90|PRO|#f8fafc", "Ollie Watkins|89|PRO|#a855f7", "Darwin Núñez|89|PRO|#ef4444",
+            "Luis Díaz|90|PRO|#ef4444", "Cody Gakpo|89|PRO|#ef4444", "Diogo Jota|89|PRO|#ef4444", "Kai Havertz|89|PRO|#ef4444",
+            "Gabriel Jesus|88|PRO|#ef4444", "Gabriel Martinelli|89|PRO|#ef4444", "Nicolò Barella|91|STAR|#3b82f6", "Hakan Çalhanoğlu|90|PRO|#3b82f6",
+            "Marcus Thuram|89|PRO|#3b82f6", "Christian Pulisic|89|PRO|#dc2626", "Nico Williams|90|PRO|#ef4444", "Dani Olmo|90|PRO|#ef4444",
+            "Xavi Simons|89|PRO|#f97316", "Benjamin Šeško|88|PRO|#ef4444", "Leroy Sané|89|PRO|#dc2626", "Thomas Müller|90|ICON|#dc2626",
+            "Marco Reus|90|ICON|#facc15", "Eldor Shomurodov|90|STAR|#00f0ff", "Abbosbek Fayzullaev|90|STAR|#00e676", "Jaloliddin Masharipov|88|PRO|#00f0ff"
+        ];
+        const KEEPERS_RAW = [
+            "Gianluigi Buffon|98|GOAT|#00e676", "Lev Yashin|99|GOAT|#00f0ff", "Iker Casillas|97|ICON|#facc15", "Manuel Neuer|97|ICON|#ef4444",
+            "Oliver Kahn|96|ICON|#facc15", "Petr Čech|96|ICON|#3b82f6", "Edwin van der Sar|96|ICON|#ef4444", "Peter Schmeichel|96|ICON|#ef4444",
+            "Dida|94|ICON|#dc2626", "Júlio César|93|ICON|#3b82f6", "Víctor Valdés|93|ICON|#3b82f6", "Thibaut Courtois|96|STAR|#facc15",
+            "Alisson Becker|95|STAR|#ef4444", "Ederson|94|STAR|#38bdf8", "Gianluigi Donnarumma|95|STAR|#3b82f6", "Marc-André ter Stegen|94|STAR|#3b82f6",
+            "Emiliano Martínez|94|STAR|#38bdf8", "Jan Oblak|94|STAR|#ef4444", "Mike Maignan|93|STAR|#dc2626", "Yann Sommer|92|STAR|#3b82f6",
+            "Giorgi Mamardashvili|92|STAR|#f97316", "Unai Simón|92|STAR|#ef4444", "David Raya|91|STAR|#ef4444", "Gregor Kobel|91|STAR|#facc15",
+            "Diogo Costa|91|STAR|#3b82f6", "Andriy Lunin|90|PRO|#f8fafc", "Keylor Navas|92|ICON|#facc15", "Hugo Lloris|91|ICON|#f8fafc",
+            "Wojciech Szczęsny|91|STAR|#ef4444", "André Onana|89|PRO|#ef4444", "Jordan Pickford|89|PRO|#3b82f6", "Nick Pope|88|PRO|#f8fafc",
+            "Aaron Ramsdale|88|PRO|#ef4444", "Guglielmo Vicario|90|PRO|#f8fafc", "Kepa Arrizabalaga|88|PRO|#3b82f6", "Caoimhín Kelleher|88|PRO|#ef4444",
+            "Stefan Ortega|88|PRO|#38bdf8", "Bernd Leno|88|PRO|#f8fafc", "Lukáš Hrádecký|89|PRO|#ef4444", "Kevin Trapp|88|PRO|#ef4444",
+            "Péter Gulácsi|88|PRO|#ef4444", "Michele Di Gregorio|89|PRO|#f8fafc", "Alex Meret|88|PRO|#38bdf8", "Lucas Chevalier|89|PRO|#ef4444",
+            "Yassine Bounou|91|STAR|#ef4444", "Ignatiy Nesterov|89|ICON|#00f0ff", "O‘tkir Yusupov|89|STAR|#00e676"
+        ];
+        const DB = [
+            ...STRIKERS_RAW.map((s, i) => { const [name, ovr, rar, color] = s.split('|'); return { id: 'st_' + i, role: 'ST', name, ovr: +ovr, rar, color }; }),
+            ...KEEPERS_RAW.map((s, i) => { const [name, ovr, rar, color] = s.split('|'); return { id: 'gk_' + i, role: 'GK', name, ovr: +ovr, rar, color }; })
+        ];
+
+        const DEFAULT_GEAR = ['bil_def','bil_tbl_grn','ten_def','shp_def','brd_def','hck_def','crd_def','dic_def','arc_def'];
+        let st = {
+            coins: 350, wins: 0, losses: 0, streak: 0, max_streak: 0, play_seconds: 0, weekly_pts: 0, total_pts: 0,
+            cards: ["st_81", "gk_46"], eq_st: "st_81", eq_gk: "gk_46",
+            owned_gear: [...DEFAULT_GEAR],
+            eq_gear: { cue: 'bil_def', table: 'bil_tbl_grn', racket: 'ten_def', fleet: 'shp_def', board: 'brd_def', mallet: 'hck_def', deck: 'crd_def', dice: 'dic_def', theme: 'arc_def' },
+            game_stats: {}, history: []
+        };
+        let bet = 100, gameMode = 'AI', selectedGameIdx = 0, matchStartTs = 0, lbMode = 'weekly', invFilter = 'football', onlineRivalName = "Raqib";
+
+        function getEquippedItem(slot) {
+            const id = (st.eq_gear && st.eq_gear[slot]) || DEFAULT_GEAR.find(x => GEAR_ITEMS.find(g => g.id === x && g.slot === slot));
+            return GEAR_ITEMS.find(g => g.id === id) || GEAR_ITEMS.find(g => g.slot === slot);
+        }
+
+        function renderGamesGrid() {
+            document.getElementById('g-grid').innerHTML = GAMES.map((g, idx) => {
+                const slot = GEAR_ITEMS.find(x => x.cat === g.cat)?.slot;
+                const eqName = g.cat === 'football' ? (DB.find(x=>x.id===st.eq_st)?.name || 'Shomurodov') : (getEquippedItem(slot)?.name || 'Standart');
+                return `<div class="g-card" onclick="openGameSetup(${idx})">
+                    <span class="g-badge">LIVE</span>
+                    <div class="g-icon">${g.icon}</div>
+                    <div class="g-title">${g.name}</div>
+                    <div class="g-desc">${g.desc}</div>
+                    <div class="g-skin-tag">✨ ${eqName}</div>
+                </div>`;
+            }).join('');
+        }
+
+        async function loadServer() {
+            renderGamesGrid();
+            document.getElementById('u-name').innerText = tgUser.first_name;
+            document.getElementById('u-ava').innerText = (tgUser.first_name || "A")[0].toUpperCase();
+            document.getElementById('p-name').innerText = tgUser.first_name;
+            document.getElementById('p-ava').innerText = (tgUser.first_name || "A")[0].toUpperCase();
+            document.getElementById('p-id').innerText = `ID: ${tgUser.id}`;
+            try {
+                const res = await fetch(`${API_URL}/api/user/${tgUser.id}?name=${encodeURIComponent(tgUser.first_name)}`);
+                const d = await res.json();
+                if (d.coins !== undefined) st = { ...st, ...d };
+                if (!st.cards || !st.cards.length) st.cards = ["st_81", "gk_46"];
+                if (!st.owned_gear) st.owned_gear = [...DEFAULT_GEAR];
+                if (!st.eq_gear) st.eq_gear = { cue: 'bil_def', table: 'bil_tbl_grn', racket: 'ten_def', fleet: 'shp_def', board: 'brd_def', mallet: 'hck_def', deck: 'crd_def', dice: 'dic_def', theme: 'arc_def' };
+            } catch (e) {}
+            updateUI();
+        }
+
+        async function syncServer(txTitle = "", txVal = "") {
+            updateUI();
+            try { await fetch(`${API_URL}/api/sync`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user_id: tgUser.id, name: tgUser.first_name, ...st, tx_title: txTitle, tx_val: txVal }) }); } catch (e) {}
+        }
+
+        function updateUI() {
+            document.getElementById('u-coins').innerText = st.coins.toLocaleString();
+            const curST = DB.find(x => x.id === st.eq_st) || DB[0];
+            const curGK = DB.find(x => x.id === st.eq_gk) || DB.find(x => x.role === 'GK');
+            document.getElementById('u-card').innerText = `⚽ ${curST.name} (${curST.ovr}) | 🧤 ${curGK.name} (${curGK.ovr})`;
+            renderGamesGrid();
+            renderInventory();
+        }
+
+        function renderInventory() {
+            const cats = [
+                { id: 'football', name: '⚽ Futbol (130+)' },
+                { id: 'billiard', name: '🎱 Bilyard' },
+                { id: 'tennis', name: '🏓 Tennis' },
+                { id: 'ship', name: '🚢 Kemalar' },
+                { id: 'board', name: '♟️ Shaxmat/Shashka' },
+                { id: 'hockey', name: '🏒 Xokkey' },
+                { id: 'cards', name: '🃏 Kartalar' },
+                { id: 'dice', name: '🎲 Zariklar' }
+            ];
+            document.getElementById('inv-filters').innerHTML = cats.map(c => `<div class="fpill ${invFilter===c.id?'active':''}" onclick="invFilter='${c.id}';renderInventory();">${c.name}</div>`).join('');
+            const grid = document.getElementById('inv-grid'); grid.innerHTML = '';
+
+            if (invFilter === 'football') {
+                document.getElementById('c-count').innerText = `${st.cards.length} / ${DB.length} yulduz`;
+                st.cards.forEach(cid => {
+                    const c = DB.find(x => x.id === cid); if (!c) return;
+                    const isEq = (c.role === 'ST' && st.eq_st === cid) || (c.role === 'GK' && st.eq_gk === cid);
+                    grid.innerHTML += `<div class="fut-card ${isEq ? 'equipped' : ''}" onclick="equipCard('${cid}')">
+                        <div class="fut-ovr" style="color:${c.color}">${c.ovr}</div>
+                        <div style="font-size:10px;color:${c.color};font-weight:800;">${c.role === 'GK' ? '🧤 GK' : '⚽ ST'} • ${c.rar}</div>
+                        <div style="font-size:13px;font-weight:800;margin-top:4px;">${c.name}</div>
+                        <button class="eq-btn ${isEq ? 'active' : ''}">${isEq ? '✅ TARKIBDA' : 'Tanlash'}</button>
+                    </div>`;
+                });
+            } else {
+                const items = GEAR_ITEMS.filter(x => x.cat === invFilter || (invFilter === 'dice' && x.cat === 'arcade'));
+                document.getElementById('c-count').innerText = `${items.length} ta buyum`;
+                items.forEach(item => {
+                    const owned = st.owned_gear.includes(item.id);
+                    const isEq = st.eq_gear[item.slot] === item.id;
+                    grid.innerHTML += `<div class="fut-card ${isEq ? 'equipped' : ''}" onclick="handleGearClick('${item.id}')">
+                        <div style="font-size:32px;margin-bottom:4px;">${item.icon}</div>
+                        <div style="font-size:10px;color:${item.color};font-weight:800;">${item.bonus}</div>
+                        <div style="font-size:13px;font-weight:800;margin-top:3px;">${item.name}</div>
+                        <button class="eq-btn ${isEq ? 'active' : (!owned ? 'buy' : '')}">${isEq ? '✅ TANLANGAN' : (owned ? 'Tanlash' : `Sotib olish (${item.price} 🪙)`)}</button>
+                    </div>`;
+                });
+            }
+        }
+
+        function handleGearClick(id) {
+            const item = GEAR_ITEMS.find(x => x.id === id); if (!item) return;
+            if (st.owned_gear.includes(id)) {
+                st.eq_gear[item.slot] = id;
+                syncServer();
+            } else {
+                if (st.coins < item.price) return alert("Coin yetarli emas! Do‘kondan Coin oling yoki o‘yin yuting.");
+                st.coins -= item.price;
+                st.owned_gear.push(id);
+                st.eq_gear[item.slot] = id;
+                syncServer(`🛒 ${item.name}`, `-${item.price} 🪙`);
+                alert(`🎉 ${item.name} sotib olindi va jihozlandi!`);
+            }
+        }
+
+        function equipCard(id) { const c = DB.find(x => x.id === id); if (!c) return; if (c.role === 'GK') st.eq_gk = id; else st.eq_st = id; syncServer(); }
+
+        function buyPack(type) {
+            const cost = type === 'goat' ? 1500 : (type === 'gold' ? 500 : 150);
+            if (st.coins < cost) return alert("Coin yetarli emas!");
+            st.coins -= cost;
+            const pool = type === 'goat' ? DB.filter(x => x.ovr >= 96) : (type === 'gold' ? DB.filter(x => x.ovr >= 91) : DB);
+            const win = pool[Math.floor(Math.random() * pool.length)];
+            let msg = `🎉 YANGI YULDUZ: ${win.role === 'GK' ? '🧤' : '⚽'} ${win.name} (${win.ovr} OVR - ${win.rar})!`;
+            if (!st.cards.includes(win.id)) { st.cards.push(win.id); equipCard(win.id); }
+            else { const ref = Math.floor(cost / 2); st.coins += ref; msg += `
+(Dublikat: +${ref} Coin qaytdi!)`; }
+            syncServer(`🎴 ${type.toUpperCase()} Pak`, `-${cost} 🪙`); alert(msg);
+        }
+
+        function goTab(name, el) {
+            document.querySelectorAll('.section').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + name).classList.add('active');
+            if (el) el.classList.add('active');
+            if (name === 'rank') loadLeaderboard(); if (name === 'profile') renderProfile(); if (name === 'shop') loadShopConfig();
+        }
+
+        function switchLB(mode) {
+            lbMode = mode;
+            document.getElementById('lbt-w').classList.toggle('active', mode === 'weekly');
+            document.getElementById('lbt-a').classList.toggle('active', mode === 'alltime');
+            loadLeaderboard();
+        }
+
+        async function loadLeaderboard() {
+            const box = document.getElementById('lb-list'); box.innerHTML = '<div style="text-align:center;padding:20px;">⏳ Yuklanmoqda...</div>';
+            try {
+                const res = await fetch(`${API_URL}/api/leaderboard`); const d = await res.json();
+                const list = lbMode === 'weekly' ? (d.weekly || d.top || []) : (d.alltime || d.top || []);
+                const prizes = ["🥇 15,000 🪙", "🥈 10,000 🪙", "🥉 5,000 🪙", "4️⃣ 2,500 🪙", "5️⃣ 1,000 🪙"];
+                box.innerHTML = list.length ? "" : "<div style='text-align:center;color:#94a3b8;padding:20px;'>Hali o‘yinchilar yo‘q!</div>";
+                list.forEach((u, i) => {
+                    box.innerHTML += `<div class="lb-row ${u.user_id==tgUser.id?'me':''}"><div style="display:flex;align-items:center;gap:10px;"><b style="color:var(--gold);width:24px;">#${i+1}</b><div><div style="font-weight:800;font-size:14px;">${u.name}</div><div style="font-size:11px;color:#94a3b8;">${u.wins || 0} g‘alaba • ${u.pts || u.weekly_pts || 0} ochko</div></div></div>${i < 5 ? `<span style="background:rgba(255,204,0,0.15);color:var(--gold);padding:4px 8px;border-radius:8px;font-size:11px;font-weight:800;">${prizes[i]}</span>` : ''}</div>`;
+                });
+            } catch (e) { box.innerHTML = "<div style='text-align:center;color:#94a3b8;padding:20px;'>Server bilan aloqa yo‘q</div>"; }
+        }
+
+        function renderProfile() {
+            const totalGames = (st.wins || 0) + (st.losses || 0), wr = totalGames ? Math.round((st.wins / totalGames) * 100) : 0, mins = Math.floor((st.play_seconds || 0) / 60);
+            document.getElementById('p-rank').innerText = st.total_pts >= 5000 ? "👑 AFSONA LIGA" : (st.total_pts >= 1500 ? "💎 OLMOZ LIGA" : (st.total_pts >= 500 ? "🥇 OLTIN LIGA" : "🥉 BRONZA LIGA"));
+            document.getElementById('st-time').innerText = `${mins} daqiqa`;
+            document.getElementById('st-wr').innerText = `${wr}% (${st.wins}/${totalGames})`;
+            document.getElementById('st-str').innerText = `${st.max_streak || 0} ta ketma-ket`;
+            const entries = Object.entries(st.game_stats || {});
+            document.getElementById('st-fav').innerText = entries.length ? `${entries[0][0]} (${Math.max(1, Math.round(entries[0][1]/60))} daq)` : "Penalti 3D (0 daq)";
+            const achs = [{ icon: "⚽", name: "Ilk G‘alaba", ok: st.wins >= 1 }, { icon: "🔥", name: "3x Seriya", ok: st.max_streak >= 3 }, { icon: "🎴", name: "10 ta Yulduz", ok: st.cards.length >= 10 }, { icon: "🛒", name: "Kolleksioner", ok: st.owned_gear.length >= 11 }];
+            document.getElementById('ach-row').innerHTML = achs.map(a => `<div class="ach-badge ${a.ok?'unlocked':''}">${a.icon}<br>${a.name}</div>`).join('');
+            const txBox = document.getElementById('tx-list');
+            txBox.innerHTML = (st.history && st.history.length) ? st.history.slice(0, 15).map(h => `<div class="row-box" style="padding:10px 14px;"><span style="font-size:12px;">${h.t}</span><b style="color:var(--gold);font-size:12px;">${h.v}</b></div>`).join('') : '<div style="font-size:12px;color:#94a3b8;">Tarix bo‘sh</div>';
+        }
+
+        async function usePromo() {
+            const code = document.getElementById('p-in').value.trim(); if (!code) return;
+            try {
+                const res = await fetch(`${API_URL}/api/promo`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user_id: tgUser.id, code }) });
+                const d = await res.json();
+                if (d.ok) { st.coins += d.reward; syncServer(`🎁 Promo: ${code}`, `+${d.reward} 🪙`); alert(`🎉 +${d.reward} Coin qo‘shildi!`); } else alert(d.msg || "Xato promokod!");
+            } catch (e) { alert("Server xatosi"); }
+        }
+
+        async function loadShopConfig() {
+            try {
+                const res = await fetch(`${API_URL}/api/config`); const d = await res.json();
+                document.getElementById('admin-card').innerText = d.card || "Admin karta kiritmagan";
+                document.getElementById('channels-list').innerHTML = (d.channels || []).map(c => `<div class="row-box"><div><h4>📢 ${c}</h4><span style="font-size:11px;color:var(--cyan);">Majburiy obuna kanali</span></div><a href="https://t.me/${c.replace('@','')}" target="_blank" class="act-btn" style="text-decoration:none;">Kirish</a></div>`).join('');
+            } catch (e) {}
+        }
+
+        async function openGameSetup(idx) {
+            selectedGameIdx = idx;
+            const g = GAMES[idx];
+            document.getElementById('setup-title').innerText = `${g.icon} ${g.name}`;
+            document.getElementById('m-setup').classList.add('active');
+            renderGameGearSelector(g);
+            try {
+                const res = await fetch(`${API_URL}/api/check_sub/${tgUser.id}`); const d = await res.json();
+                const box = document.getElementById('sub-wall'), btn = document.getElementById('btn-start-match');
+                if (!d.ok && d.missing && d.missing.length) {
+                    btn.disabled = true; btn.style.opacity = '0.4';
+                    box.innerHTML = `<div style="background:rgba(255,42,85,0.12);border:1px solid var(--red);padding:12px;border-radius:14px;margin-bottom:12px;"><div style="font-size:12px;font-weight:800;color:#fca5a5;margin-bottom:8px;">⚠️ O‘ynash uchun kanallarga obuna bo‘ling:</div>` + d.missing.map(c => `<a href="https://t.me/${c.replace('@','')}" target="_blank" style="display:block;background:var(--red);color:#fff;text-decoration:none;padding:8px;border-radius:8px;font-weight:800;font-size:12px;margin-bottom:6px;text-align:center;">➕ ${c} ga obuna bo‘lish</a>`).join('') + `<button onclick="openGameSetup(${idx})" style="width:100%;padding:8px;border-radius:8px;border:1px solid #fff;background:transparent;color:#fff;font-weight:800;font-size:12px;">🔄 Tekshirish</button></div>`;
+                } else { box.innerHTML = ""; btn.disabled = false; btn.style.opacity = '1'; }
+            } catch (e) {}
+        }
+
+        function renderGameGearSelector(g) {
+            const box = document.getElementById('game-gear-box');
+            box.style.cssText = 'margin:10px 0;padding:10px;background:rgba(15,23,42,0.85);border:1px solid rgba(0,240,255,0.25);border-radius:14px;';
+            if (g.cat === 'football') {
+                const ownedCards = st.cards.map(id => DB.find(x => x.id === id)).filter(Boolean);
+                const mySTs = ownedCards.filter(c => c.role === 'ST'), myGKs = ownedCards.filter(c => c.role === 'GK');
+                box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span style="font-size:10px;font-weight:900;color:var(--cyan);">🎒 TARKIBNI TANLANG</span><button onclick="buyPack('bronze');renderGameGearSelector(GAMES[0]);" style="background:linear-gradient(90deg,#f59e0b,#ef4444);border:none;color:#fff;padding:4px 8px;border-radius:8px;font-size:10px;font-weight:800;">🎴 Pack (150 🪙)</button></div>
+                <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;">${mySTs.map(c => `<div onclick="equipCard('${c.id}');renderGameGearSelector(GAMES[0]);" style="min-width:95px;padding:6px;border-radius:10px;cursor:pointer;text-align:center;background:${st.eq_st===c.id?'rgba(0,240,255,0.2)':'rgba(255,255,255,0.05)'};border:1.5px solid ${st.eq_st===c.id?'#00f0ff':'rgba(255,255,255,0.1)'};"><div style="font-weight:900;font-size:13px;color:${c.color};">⚽ ${c.ovr}</div><div style="font-size:10px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name}</div></div>`).join('')}</div>
+                <div style="display:flex;gap:6px;overflow-x:auto;">${myGKs.map(c => `<div onclick="equipCard('${c.id}');renderGameGearSelector(GAMES[0]);" style="min-width:95px;padding:6px;border-radius:10px;cursor:pointer;text-align:center;background:${st.eq_gk===c.id?'rgba(0,230,118,0.2)':'rgba(255,255,255,0.05)'};border:1.5px solid ${st.eq_gk===c.id?'#00e676':'rgba(255,255,255,0.1)'};"><div style="font-weight:900;font-size:13px;color:${c.color};">🧤 ${c.ovr}</div><div style="font-size:10px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name}</div></div>`).join('')}</div>`;
+            } else {
+                const items = GEAR_ITEMS.filter(x => x.cat === g.cat);
+                box.innerHTML = `<div style="font-size:10px;font-weight:900;color:var(--cyan);margin-bottom:6px;">🛒 EKIPIROVKA & SKIN TANLANG (DONAT):</div>
+                <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;">${items.map(it => {
+                    const owned = st.owned_gear.includes(it.id), eq = st.eq_gear[it.slot] === it.id;
+                    return `<div onclick="handleGearClick('${it.id}');renderGameGearSelector(GAMES[${selectedGameIdx}]);" style="min-width:105px;padding:7px;border-radius:10px;cursor:pointer;text-align:center;background:${eq?'rgba(0,230,118,0.18)':'rgba(255,255,255,0.05)'};border:1.5px solid ${eq?'#00e676':(owned?'rgba(255,255,255,0.15)':'#ffcc00')};">
+                        <div style="font-size:20px;">${it.icon}</div>
+                        <div style="font-size:10px;font-weight:800;margin:2px 0;">${it.name}</div>
+                        <div style="font-size:9px;color:${eq?'#00e676':'#ffcc00'};font-weight:800;">${eq?'✅ Jihozlangan':(owned?'Tanlash':`${it.price} 🪙`)}</div>
+                    </div>`;
+                }).join('')}</div>`;
+            }
+        }
+
+        function setMode(m, el) { gameMode = m; document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('selected')); el.classList.add('selected'); document.getElementById('friend-invite-bar').style.display = (m === 'FRIEND') ? 'block' : 'none'; }
+        function setBet(v, el) { bet = v; document.querySelectorAll('.bet').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); document.getElementById('w1').innerText = Math.floor(v * 1.8); }
+        function closeM(id) { document.getElementById(id).classList.remove('active'); }
+        function sendReceiptBot() { if (tg) tg.close(); else alert("Botga o‘tib chek yuboring!"); }
+        function shareBot() { const u = `https://t.me/share/url?url=${encodeURIComponent("https://t.me/Filmoragames_bot?start=" + tgUser.id)}`; if (tg) tg.openTelegramLink(u); else alert(u); }
+
+        // ================= AUDIO SFX =================
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSFX(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const now = audioCtx.currentTime;
+            if (type === 'kick') {
+                const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+                osc.type = 'sine'; osc.frequency.setValueAtTime(155, now); osc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
+                gain.gain.setValueAtTime(0.85, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.15);
+            } else if (type === 'goal') {
+                [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+                    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                    o.type = 'triangle'; o.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    g.gain.setValueAtTime(0.25, now + idx * 0.08); g.gain.exponentialRampToValueAtTime(0.01, now + 1.0);
+                    o.connect(g); g.connect(audioCtx.destination); o.start(now + idx * 0.08); o.stop(now + 1.0);
+                });
+            } else if (type === 'miss') {
+                const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now); osc.frequency.exponentialRampToValueAtTime(100, now + 0.8);
+                gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.85);
+                osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.85);
+            }
+        }
+
+        function startSelectedGame() {
+            const g = GAMES[selectedGameIdx];
+            if (gameMode !== 'FRIEND' && st.coins < bet) return alert("Coin yetarli emas!");
+            if (gameMode !== 'FRIEND') st.coins -= bet;
+            matchStartTs = Date.now();
+            closeM('m-setup');
+            const names = ["Azizbek_PRO", "Sardor_UZ", "RealMadrid_07", "Bekzod_10", "Jasur_Goal"];
+            onlineRivalName = gameMode === 'ONLINE' ? names[Math.floor(Math.random() * names.length)] : (gameMode === 'FRIEND' ? "2-O‘YINCHI" : "AI BOT");
+            if (gameMode !== 'FRIEND') syncServer(`🎮 ${g.name} (${gameMode})`, `-${bet} 🪙`);
+
+            if (g.id === 'penalty') launchPenalty3D();
+            else launchArenaGame(g);
+        }
+
+        function finishAnyGame(gameName, won) {
+            const dur = Math.max(15, Math.floor((Date.now() - matchStartTs) / 1000));
+            st.play_seconds += dur;
+            st.game_stats[gameName] = (st.game_stats[gameName] || 0) + dur;
+            if (gameMode === 'FRIEND') {
+                alert(won ? "🏆 1-O‘YINCHI G‘ALABA QOZONDI!" : "🏆 2-O‘YINCHI G‘ALABA QOZONDI!");
+            } else {
+                const win = Math.floor(bet * 1.8);
+                if (won) {
+                    st.coins += win; st.wins++; st.streak++; if (st.streak > st.max_streak) st.max_streak = st.streak;
+                    const pts = Math.max(20, Math.floor(bet / 8)); st.weekly_pts += pts; st.total_pts += pts;
+                    syncServer(`🏆 ${gameName} g‘alaba`, `+${win} 🪙`);
+                    alert(`🏆 TABRIKLAYMIZ! G‘alaba! +${win} Coin va +${pts} reyting ochkosi!`);
+                } else {
+                    st.losses++; st.streak = 0;
+                    syncServer(`😔 ${gameName} mag‘lubiyat`, "0 🪙");
+                    alert("😔 Afsuski mag‘lub bo‘ldingiz. Yana urinib ko‘ring!");
+                }
+            }
+            quitStadium();
+            quitArena();
+            loadServer();
+        }
+
+        // ================= 1. 3D PENALTI (TUGMASIZ, 3 YO'NALISHLI SVAYP, 100% SEYV) =================
+        let scene, camera, renderer, ball3D, keeper3D, striker3D, netMesh, netOrigPos, crowdGroup;
+        let myG = 0, aiG = 0, round = 1, turnPhase = 'KICK', anim = false, goalCelebration = 0, netRipple = 0, hitPoint3D = new THREE.Vector3();
+        let shotProgress = 0, shotStart = new THREE.Vector3(), shotEnd = new THREE.Vector3(), shotCurveX = 0;
+        let keeperTargetX = 0, keeperTargetRot = 0, touchPts = [], enemyST = null, enemyGK = null;
+        let currentShotDir = 'CENTER', currentDiveDir = 'CENTER'; // 'LEFT' | 'CENTER' | 'RIGHT'
+
+        function makeRealBallTexture() {
+            const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d');
+            g.fillStyle = '#f8fafc'; g.fillRect(0, 0, 512, 256); g.fillStyle = '#0f172a';
+            for (let y = 24; y < 256; y += 64) {
+                for (let x = 24; x < 512; x += 64) {
+                    g.beginPath();
+                    for (let a = 0; a < 5; a++) {
+                        const ang = (a * Math.PI * 2) / 5 - Math.PI / 2;
+                        const px = x + ((y / 64) % 2) * 32 + Math.cos(ang) * 18, py = y + Math.sin(ang) * 18;
+                        if (a === 0) g.moveTo(px, py); else g.lineTo(px, py);
+                    }
+                    g.closePath(); g.fill();
+                }
+            }
+            g.strokeStyle = '#fbbf24'; g.lineWidth = 3; g.strokeRect(0, 0, 512, 256);
+            return new THREE.CanvasTexture(c);
+        }
+
+        function buildHuman3D(jerseyColor, shortColor, isKeeper) {
+            const grp = new THREE.Group();
+            const skin = new THREE.MeshStandardMaterial({ color: 0xf1c27d }), jMat = new THREE.MeshStandardMaterial({ color: jerseyColor, roughness: 0.5 }), sMat = new THREE.MeshStandardMaterial({ color: shortColor });
+            const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.85, 12), skin); legL.position.set(-0.2, 0.42, 0); grp.add(legL);
+            const legR = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.85, 12), skin); legR.position.set(0.2, 0.42, 0); grp.add(legR);
+            const shorts = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.28, 0.42, 14), sMat); shorts.position.y = 0.88; grp.add(shorts);
+            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.25, 0.78, 16), jMat); torso.position.y = 1.42; grp.add(torso);
+            const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.07, 0.68, 10), skin); armL.position.set(-0.42, 1.45, 0); armL.rotation.z = isKeeper ? 0.85 : 0.22; grp.add(armL);
+            const armR = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.07, 0.68, 10), skin); armR.position.set(0.42, 1.45, 0); armR.rotation.z = isKeeper ? -0.85 : -0.22; grp.add(armR);
+            if (isKeeper) {
+                const glMat = new THREE.MeshStandardMaterial({ color: 0x00f0ff });
+                const gl1 = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 12), glMat); gl1.position.set(-0.68, 1.72, 0.1); grp.add(gl1);
+                const gl2 = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 12), glMat); gl2.position.set(0.68, 1.72, 0.1); grp.add(gl2);
+            }
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 18, 18), skin); head.position.y = 2.02; grp.add(head);
+            const hair = new THREE.Mesh(new THREE.SphereGeometry(0.225, 18, 18, 0, Math.PI*2, 0, Math.PI/2), new THREE.MeshStandardMaterial({ color: 0x1e1b18 })); hair.position.y = 2.04; grp.add(hair);
+            return grp;
+        }
+
+        function init3D() {
+            const container = document.getElementById('stadium-screen'), oldCanvas = document.getElementById('penalty-canvas');
+            if (oldCanvas) oldCanvas.remove();
+
+            scene = new THREE.Scene(); scene.background = new THREE.Color(0x040814); scene.fog = new THREE.FogExp2(0x040814, 0.016);
+            camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+            renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setSize(window.innerWidth, window.innerHeight); renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.domElement.id = 'penalty-canvas'; container.insertBefore(renderer.domElement, container.firstChild);
+
+            scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+            const s1 = new THREE.SpotLight(0x00f0ff, 1.5); s1.position.set(-14, 18, 12); scene.add(s1);
+            const s2 = new THREE.SpotLight(0xffe082, 1.5); s2.position.set(14, 18, 12); scene.add(s2);
+
+            const field = new THREE.Mesh(new THREE.PlaneGeometry(38, 46), new THREE.MeshStandardMaterial({ color: 0x157a30, roughness: 0.85 })); field.rotation.x = -Math.PI / 2; scene.add(field);
+            const boxLine = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(16, 11)), new THREE.LineBasicMaterial({ color: 0xffffff })); boxLine.rotation.x = -Math.PI / 2; boxLine.position.set(0, 0.02, -3.5); scene.add(boxLine);
+
+            const postMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.3, roughness: 0.2 });
+            const lP = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 2.6, 16), postMat); lP.position.set(-3.6, 1.3, -8); scene.add(lP);
+            const rP = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 2.6, 16), postMat); rP.position.set(3.6, 1.3, -8); scene.add(rP);
+            const cB = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 7.4, 16), postMat); cB.rotation.z = Math.PI / 2; cB.position.set(0, 2.6, -8); scene.add(cB);
+
+            const netGeo = new THREE.PlaneGeometry(7.1, 2.55, 24, 12); netOrigPos = Float32Array.from(netGeo.attributes.position.array);
+            netMesh = new THREE.Mesh(netGeo, new THREE.MeshBasicMaterial({ color: 0xf1f5f9, wireframe: true, transparent: true, opacity: 0.45 })); netMesh.position.set(0, 1.3, -8.35); scene.add(netMesh);
+
+            const stand = new THREE.Mesh(new THREE.BoxGeometry(36, 6.5, 6), new THREE.MeshStandardMaterial({ color: 0x0f172a })); stand.position.set(0, 2.6, -15.5); scene.add(stand);
+            crowdGroup = new THREE.Group();
+            const fanColors = [0x00f0ff, 0xffcc00, 0xff2a55, 0x00e676, 0xffffff, 0xa855f7];
+            for (let row = 0; row < 4; row++) {
+                for (let col = -15; col <= 15; col += 0.9) {
+                    const fan = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.85, 8), new THREE.MeshStandardMaterial({ color: fanColors[Math.abs(Math.floor(col + row)) % fanColors.length] }));
+                    fan.position.set(col + (Math.random() - 0.5) * 0.25, 1.4 + row * 1.1, -12.6 - row * 1.1);
+                    fan.userData = { baseY: fan.position.y, phase: Math.random() * Math.PI * 2 }; crowdGroup.add(fan);
+                }
+            }
+            scene.add(crowdGroup);
+
+            ball3D = new THREE.Mesh(new THREE.SphereGeometry(0.32, 32, 32), new THREE.MeshStandardMaterial({ map: makeRealBallTexture(), roughness: 0.25 })); scene.add(ball3D);
+
+            // TUGMASIZ TOZA SVAYP (HAM TEPISH, HAM DARVOZAGA SAKRASH UCHUN!)
+            const dom = renderer.domElement;
+            dom.addEventListener('touchstart', e => { if (!anim) touchPts = [{ x: e.touches[0].clientX, y: e.touches[0].clientY }]; });
+            dom.addEventListener('touchmove', e => { if (touchPts.length && !anim) touchPts.push({ x: e.touches[0].clientX, y: e.touches[0].clientY }); });
+            dom.addEventListener('touchend', () => {
+                if (touchPts.length < 2 || anim) { touchPts = []; return; }
+                const p0 = touchPts[0], pLast = touchPts[touchPts.length - 1], pMid = touchPts[Math.floor(touchPts.length / 2)];
+                touchPts = [];
+                const dx = pLast.x - p0.x, dy = pLast.y - p0.y;
+                if (Math.hypot(dx, dy) < 28) return;
+
+                // 3 ANIQ YO'NALISH: CHAP (-2.4), TO'G'RI/O'RTA (0), O'NG (+2.4)
+                let dir = 'CENTER', targetX = 0;
+                if (dx < -45) { dir = 'LEFT'; targetX = -2.4; }
+                else if (dx > 45) { dir = 'RIGHT'; targetX = 2.4; }
+                else { dir = 'CENTER'; targetX = 0; }
+
+                if (turnPhase === 'KICK') {
+                    const bend = ((pMid.x - ((p0.x + pLast.x) / 2)) / window.innerWidth) * 5.0;
+                    const normY = Math.max(0.55, Math.min(2.15, (1 - (pLast.y / (window.innerHeight * 0.65))) * 2.1));
+                    currentShotDir = dir;
+                    const dirs = ['LEFT', 'CENTER', 'RIGHT'];
+                    currentDiveDir = dirs[Math.floor(Math.random() * 3)];
+                    execute3DShot(targetX, normY, bend);
+                } else {
+                    // DARVOZABON BO'LGANDA: O'YINCHI SVAYP QILGAN TOMONGA SAKRAYDI!
+                    currentDiveDir = dir;
+                    const dirs = ['LEFT', 'CENTER', 'RIGHT'];
+                    currentShotDir = dirs[Math.floor(Math.random() * 3)];
+                    const aiTargetX = currentShotDir === 'LEFT' ? -2.4 : (currentShotDir === 'RIGHT' ? 2.4 : 0);
+                    execute3DShot(aiTargetX, 0.7 + Math.random() * 1.2, (Math.random() - 0.5) * 1.2);
+                }
+            });
+        }
+
+        function launchPenalty3D() {
+            myG = 0; aiG = 0; round = 1; turnPhase = 'KICK'; anim = false;
+            const stPool = DB.filter(x => x.role === 'ST'), gkPool = DB.filter(x => x.role === 'GK');
+            enemyST = stPool[Math.floor(Math.random() * stPool.length)]; enemyGK = gkPool[Math.floor(Math.random() * gkPool.length)];
+            document.getElementById('hud-pot').innerText = gameMode === 'FRIEND' ? "DO‘STONA" : `${Math.floor(bet*1.8)} 🪙`;
+            document.getElementById('hud-sc').innerText = `SIZ 0 : 0 ${onlineRivalName}`;
+            document.getElementById('stadium-screen').classList.add('active');
+            if (!renderer) init3D(); setupTurnVisuals(); render3DLoop();
+        }
+
+        function setupTurnVisuals() {
+            anim = false; netRipple = 0;
+            if (keeper3D) scene.remove(keeper3D); if (striker3D) scene.remove(striker3D);
+            const myST = DB.find(x => x.id === st.eq_st) || DB[0], myGK = DB.find(x => x.id === st.eq_gk) || DB.find(x => x.role === 'GK');
+            ball3D.position.set(0, 0.32, 5.5);
+            // KAMERA HAR DOIM TEPAYOTGAN FUTBOLCHI ORQASIDAN OLADI!
+            camera.position.set(0, 3.5, 13.2); camera.lookAt(0, 1.3, -4);
+            if (turnPhase === 'KICK') {
+                keeper3D = buildHuman3D(enemyGK.color, '#0f172a', true); keeper3D.position.set(0, 0, -7.7); scene.add(keeper3D);
+                striker3D = buildHuman3D(myST.color, '#ffffff', false); striker3D.position.set(-0.9, 0, 6.7); scene.add(striker3D);
+                document.getElementById('hud-msg').innerText = `⚽ ${round}-RAUND: Chapga, To‘g‘riga yoki O‘ngga svayp qilib teping!`;
+            } else {
+                keeper3D = buildHuman3D(myGK.color, '#0f172a', true); keeper3D.position.set(0, 0, -7.7); scene.add(keeper3D);
+                striker3D = buildHuman3D(enemyST.color, '#1e293b', false); striker3D.position.set(-0.9, 0, 6.7); scene.add(striker3D);
+                document.getElementById('hud-msg').innerText = `🧤 DARVOZADASIZ! Chapga, To‘g‘riga yoki O‘ngga svayp qiling!`;
+            }
+            keeperTargetX = 0; keeperTargetRot = 0;
+        }
+
+        function execute3DShot(tx, ty, curveX) {
+            anim = true; shotProgress = 0; shotStart.copy(ball3D.position); shotEnd.set(tx, ty, -8.1); shotCurveX = curveX;
+            playSFX('kick'); striker3D.position.z = 5.8;
+            // DARVOZABON TANLANGAN YO'NALISHGA SAKRAYDI
+            keeperTargetX = currentDiveDir === 'LEFT' ? -2.35 : (currentDiveDir === 'RIGHT' ? 2.35 : 0);
+            keeperTargetRot = currentDiveDir === 'LEFT' ? 0.9 : (currentDiveDir === 'RIGHT' ? -0.9 : 0);
+        }
+
+        function finish3DShot() {
+            // AGAR ZARBA YO'NALISHI VA DARVOZABON YO'NALISHI BIR XIL BO'LSA -> 100% SEYV!
+            const saved = (currentShotDir === currentDiveDir);
+            if (turnPhase === 'KICK') {
+                if (!saved) { myG++; playSFX('goal'); goalCelebration = 90; netRipple = 1.0; hitPoint3D.copy(ball3D.position); document.getElementById('hud-msg').innerText = "🔥 GOOOOOL! STADION PORTLADI!"; }
+                else { playSFX('miss'); document.getElementById('hud-msg').innerText = `🧤 DARVOZABON TO‘G‘RI TOPDI VA 100% QAYTARDI!`; }
+            } else {
+                if (saved) { playSFX('goal'); goalCelebration = 90; document.getElementById('hud-msg').innerText = `🔥 SEYV! SIZ 100% TO‘PNI TO‘SDINGIZ!`; }
+                else { aiG++; playSFX('miss'); netRipple = 1.0; hitPoint3D.copy(ball3D.position); document.getElementById('hud-msg').innerText = `😔 BOSHQA TOMONGA SAKRADINGIZ — GOL!`; }
+            }
+            document.getElementById('hud-sc').innerText = `SIZ ${myG} : ${aiG} ${onlineRivalName}`;
+            setTimeout(() => {
+                if (turnPhase === 'KICK') { turnPhase = 'SAVE'; setupTurnVisuals(); }
+                else {
+                    if (round >= 5 && myG !== aiG) {
+                        finishAnyGame("Penalti 3D", myG > aiG);
+                    } else { round++; turnPhase = 'KICK'; setupTurnVisuals(); }
+                }
+            }, 1450);
+        }
+
+        function render3DLoop() {
+            if (!document.getElementById('stadium-screen').classList.contains('active')) return;
+            requestAnimationFrame(render3DLoop);
+            const t = Date.now() * 0.005, jumpAmp = goalCelebration > 0 ? 0.38 : 0.06;
+            if (goalCelebration > 0) goalCelebration--;
+            crowdGroup.children.forEach(fan => { fan.position.y = fan.userData.baseY + Math.abs(Math.sin(t * (goalCelebration > 0 ? 2.6 : 1) + fan.userData.phase)) * jumpAmp; });
+            if (keeper3D) { keeper3D.position.x += (keeperTargetX - keeper3D.position.x) * 0.18; keeper3D.rotation.z += (keeperTargetRot - keeper3D.rotation.z) * 0.18; }
+            if (anim && shotProgress < 1) {
+                shotProgress += 0.035; const p = Math.min(1, shotProgress), curveOffset = Math.sin(p * Math.PI) * shotCurveX;
+                ball3D.position.x = THREE.MathUtils.lerp(shotStart.x, shotEnd.x, p) + curveOffset;
+                ball3D.position.y = THREE.MathUtils.lerp(shotStart.y, shotEnd.y, p) + Math.sin(p * Math.PI) * 0.65;
+                ball3D.position.z = THREE.MathUtils.lerp(shotStart.z, shotEnd.z, p);
+                ball3D.rotation.y += shotCurveX * 0.28; ball3D.rotation.x -= 0.38;
+                camera.position.z = 13.2 - p * 2.2;
+                if (p >= 1) finish3DShot();
+            }
+            const pos = netMesh.geometry.attributes.position;
+            for (let i = 0; i < pos.count; i++) {
+                const vx = netOrigPos[i * 3], vy = netOrigPos[i * 3 + 1];
+                if (netRipple > 0.01) { const dist = Math.hypot(vx - hitPoint3D.x, (vy + 1.3) - hitPoint3D.y); pos.setZ(i, -(Math.max(0, 1.4 - dist * 0.55) * Math.sin(netRipple * Math.PI) * 1.15)); }
+                else pos.setZ(i, 0);
+            }
+            pos.needsUpdate = true; if (netRipple > 0) netRipple *= 0.94;
+            renderer.render(scene, camera);
+        }
+        function quitStadium() { document.getElementById('stadium-screen').classList.remove('active'); }
+
+        // ================= 2. QOLGAN 13 TA TO'LIQ O'YINLAR DVIGATELI =================
+        let arenaLoopId = null;
+        function quitArena() { if (arenaLoopId) cancelAnimationFrame(arenaLoopId); document.getElementById('arena-screen').classList.remove('active'); }
+
+        function launchArenaGame(g) {
+            document.getElementById('arena-screen').classList.add('active');
+            document.getElementById('ar-pot').innerText = gameMode === 'FRIEND' ? "DO‘STONA" : `${Math.floor(bet*1.8)} 🪙`;
+            document.getElementById('ar-sc').innerText = `${g.icon} ${g.name}`;
+            const body = document.getElementById('arena-body'); body.innerHTML = '';
+
+            if (g.id === 'billiard') initBilliard(body);
+            else if (g.id === 'tennis') initTennis(body);
+            else if (g.id === 'hockey') initHockey(body);
+            else if (g.id === 'battleship') initBattleship(body);
+            else if (g.id === 'checkers') initCheckers(body);
+            else if (g.id === 'chess') initChess(body);
+            else if (g.id === 'xo') initXO(body);
+            else if (g.id === 'g2048') init2048(body);
+            else if (g.id === 'uno') initUNO(body);
+            else if (g.id === 'durak') initDurak(body);
+            else if (g.id === 'ludo') initLudo(body);
+            else if (g.id === 'narda') initNarda(body);
+            else if (g.id === 'quiz') initQuiz(body);
+        }
+
+        // --- 8-BALL BILYARD ---
+        function initBilliard(body) {
+            const cue = getEquippedItem('cue'), tbl = getEquippedItem('table');
+            body.innerHTML = `<div style="font-size:12px;color:var(--cyan);margin-bottom:8px;">Kiy: <b>${cue.name}</b> | Stol: <b>${tbl.name}</b> — Oq sharni tortib qo‘yib yuboring!</div><canvas id="bil-c" width="320" height="460" style="border:8px solid #5c3a21;border-radius:18px;background:${tbl.val};touch-action:none;"></canvas>`;
+            const c = document.getElementById('bil-c'), ctx = c.getContext('2d');
+            let balls = [{ x: 160, y: 360, vx: 0, vy: 0, col: '#ffffff', num: 0 }];
+            const colors = ['#facc15','#3b82f6','#ef4444','#a855f7','#f97316','#22c55e','#111827'];
+            let idx = 0;
+            for (let r = 0; r < 3; r++) for (let k = 0; k <= r; k++) balls.push({ x: 160 + (k - r/2)*26, y: 120 - r*24, vx: 0, vy: 0, col: colors[idx++ % colors.length], num: idx });
+            const pockets = [[12,12],[308,12],[12,230],[308,230],[12,448],[308,448]];
+            let drag = null, potted = 0;
+            c.addEventListener('touchstart', e => { const r = c.getBoundingClientRect(); drag = { x: e.touches[0].clientX - r.left, y: e.touches[0].clientY - r.top }; });
+            c.addEventListener('touchmove', e => { if (!drag) return; const r = c.getBoundingClientRect(); drag.cx = e.touches[0].clientX - r.left; drag.cy = e.touches[0].clientY - r.top; });
+            c.addEventListener('touchend', () => {
+                if (drag && drag.cx !== undefined) {
+                    const pow = cue.id === 'bil_dragon' ? 0.16 : (cue.id === 'bil_carbon' ? 0.13 : 0.11);
+                    balls[0].vx = (balls[0].x - drag.cx) * pow; balls[0].vy = (balls[0].y - drag.cy) * pow; playSFX('kick');
+                }
+                drag = null;
+            });
+            function loop() {
+                if (!document.getElementById('arena-screen').classList.contains('active')) return;
+                arenaLoopId = requestAnimationFrame(loop);
+                ctx.clearRect(0,0,320,460);
+                pockets.forEach(p => { ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(p[0], p[1], 16, 0, Math.PI*2); ctx.fill(); });
+                for (let i = 0; i < balls.length; i++) {
+                    let b = balls[i]; b.x += b.vx; b.y += b.vy; b.vx *= 0.985; b.vy *= 0.985;
+                    if (b.x < 14 || b.x > 306) b.vx *= -0.9; if (b.y < 14 || b.y > 446) b.vy *= -0.9;
+                    for (let j = i + 1; j < balls.length; j++) {
+                        let b2 = balls[j], dx = b2.x - b.x, dy = b2.y - b.y, d = Math.hypot(dx, dy);
+                        if (d < 22 && d > 0) {
+                            let nx = dx/d, ny = dy/d, p = b.vx*nx + b.vy*ny - b2.vx*nx - b2.vy*ny;
+                            b.vx -= p*nx; b.vy -= p*ny; b2.vx += p*nx; b2.vy += p*ny;
+                        }
+                    }
+                    pockets.forEach(pk => {
+                        if (Math.hypot(b.x - pk[0], b.y - pk[1]) < 18) {
+                            if (b.num === 0) { b.x = 160; b.y = 360; b.vx = 0; b.vy = 0; }
+                            else { balls.splice(i, 1); potted++; playSFX('goal'); document.getElementById('ar-sc').innerText = `🎱 TUSHIRILDI: ${potted} / 6`; if (potted >= 5) finishAnyGame("8-Ball Bilyard", true); }
+                        }
+                    });
+                    ctx.fillStyle = b.col; ctx.beginPath(); ctx.arc(b.x, b.y, 11, 0, Math.PI*2); ctx.fill();
+                }
+                if (drag && drag.cx !== undefined) {
+                    ctx.strokeStyle = cue.val; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(balls[0].x, balls[0].y); ctx.lineTo(drag.cx, drag.cy); ctx.stroke();
+                }
+            }
+            loop();
+        }
+
+        // --- STOL TENNISI ---
+        function initTennis(body) {
+            const rk = getEquippedItem('racket');
+            body.innerHTML = `<div style="font-size:12px;color:var(--cyan);margin-bottom:8px;">Raketka: <b>${rk.name}</b> — Pastki raketkani barmoq bilan suring!</div><canvas id="ten-c" width="320" height="460" style="background:#0c4a6e;border:3px solid #fff;border-radius:14px;touch-action:none;"></canvas>`;
+            const c = document.getElementById('ten-c'), ctx = c.getContext('2d');
+            let px = 120, ax = 120, bx = 160, by = 230, bvx = 3.5, bvy = 4.2, myS = 0, aiS = 0;
+            const speedMult = rk.id === 'ten_gold' ? 1.25 : (rk.id === 'ten_cyan' ? 1.15 : 1.0);
+            c.addEventListener('touchmove', e => { const r = c.getBoundingClientRect(); px = Math.max(0, Math.min(240, e.touches[0].clientX - r.left - 40)); });
+            function loop() {
+                if (!document.getElementById('arena-screen').classList.contains('active')) return;
+                arenaLoopId = requestAnimationFrame(loop);
+                ctx.clearRect(0,0,320,460); ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.beginPath(); ctx.moveTo(0,230); ctx.lineTo(320,230); ctx.stroke();
+                bx += bvx; by += bvy;
+                if (bx < 8 || bx > 312) bvx *= -1;
+                ax += (bx - (ax + 40)) * 0.08;
+                if (by > 425 && bx > px && bx < px + 80) { bvy = -Math.abs(bvy) * speedMult; bvx += (bx - (px + 40)) * 0.08; playSFX('kick'); }
+                if (by < 35 && bx > ax && bx < ax + 80) { bvy = Math.abs(bvy); playSFX('kick'); }
+                if (by > 460) { aiS++; bx = 160; by = 230; bvy = -4; playSFX('miss'); }
+                if (by < 0) { myS++; bx = 160; by = 230; bvy = 4; playSFX('goal'); }
+                document.getElementById('ar-sc').innerText = `SIZ ${myS} : ${aiS} ${onlineRivalName}`;
+                if (myS >= 5 || aiS >= 5) return finishAnyGame("Stol Tennisi", myS > aiS);
+                ctx.fillStyle = '#f43f5e'; ctx.fillRect(ax, 20, 80, 12);
+                ctx.fillStyle = rk.val; ctx.fillRect(px, 430, 80, 12);
+                ctx.fillStyle = '#ffcc00'; ctx.beginPath(); ctx.arc(bx, by, 8, 0, Math.PI*2); ctx.fill();
+            }
+            loop();
+        }
+
+        // --- AIR HOCKEY ---
+        function initHockey(body) {
+            const mal = getEquippedItem('mallet');
+            body.innerHTML = `<div style="font-size:12px;color:var(--cyan);margin-bottom:8px;">Bit: <b>${mal.name}</b> — Shaybani darvozaga kiritng!</div><canvas id="hck-c" width="320" height="460" style="background:#090d16;border:3px solid #00f0ff;border-radius:18px;touch-action:none;"></canvas>`;
+            const c = document.getElementById('hck-c'), ctx = c.getContext('2d');
+            let px = 160, py = 390, ax = 160, bx = 160, by = 230, bvx = 3, bvy = 4, myS = 0, aiS = 0;
+            c.addEventListener('touchmove', e => { const r = c.getBoundingClientRect(); px = Math.max(25, Math.min(295, e.touches[0].clientX - r.left)); py = Math.max(245, Math.min(435, e.touches[0].clientY - r.top)); });
+            function loop() {
+                if (!document.getElementById('arena-screen').classList.contains('active')) return;
+                arenaLoopId = requestAnimationFrame(loop);
+                ctx.clearRect(0,0,320,460); ctx.strokeStyle = '#1e293b'; ctx.beginPath(); ctx.moveTo(0,230); ctx.lineTo(320,230); ctx.stroke();
+                ctx.fillStyle = '#00f0ff'; ctx.fillRect(100,0,120,6); ctx.fillRect(100,454,120,6);
+                bx += bvx; by += bvy; bvx *= 0.995; bvy *= 0.995;
+                if (bx < 12 || bx > 308) bvx *= -1;
+                ax += (bx - ax) * 0.07;
+                if (Math.hypot(bx - px, by - py) < 34) { bvx = (bx - px) * 0.32; bvy = (by - py) * 0.32; playSFX('kick'); }
+                if (Math.hypot(bx - ax, by - 55) < 34) { bvx = (bx - ax) * 0.25; bvy = 5; playSFX('kick'); }
+                if (by < 10 && bx > 100 && bx < 220) { myS++; bx=160; by=230; bvx=2; bvy=3; playSFX('goal'); }
+                else if (by < 12) bvy *= -1;
+                if (by > 450 && bx > 100 && bx < 220) { aiS++; bx=160; by=230; bvx=-2; bvy=-3; playSFX('miss'); }
+                else if (by > 448) bvy *= -1;
+                document.getElementById('ar-sc').innerText = `SIZ ${myS} : ${aiS} ${onlineRivalName}`;
+                if (myS >= 5 || aiS >= 5) return finishAnyGame("Air Hockey", myS > aiS);
+                ctx.fillStyle = '#ff2a55'; ctx.beginPath(); ctx.arc(ax, 55, 22, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = mal.val; ctx.beginPath(); ctx.arc(px, py, 22, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(bx, by, 12, 0, Math.PI*2); ctx.fill();
+            }
+            loop();
+        }
+
+        // --- DENGIZ JANGI ---
+        function initBattleship(body) {
+            const fl = getEquippedItem('fleet');
+            let ships = new Set(); while (ships.size < 6) ships.add(Math.floor(Math.random() * 25));
+            let hits = 0, shots = 14, opened = new Set();
+            function draw() {
+                document.getElementById('ar-sc').innerText = `🚢 KEMALAR: ${hits}/6 | O‘Q: ${shots}`;
+                body.innerHTML = `<div style="font-size:12px;color:var(--cyan);margin-bottom:10px;">Flot: <b>${fl.name}</b> — 6 ta yashirin kemani toping!</div>
+                <div class="board-grid" style="grid-template-columns:repeat(5,54px);">
+                    ${Array.from({length:25}, (_,i) => {
+                        const isOp = opened.has(i), isShip = ships.has(i);
+                        return `<div class="cell-btn" onclick="fireShip(${i})" style="height:54px;background:${isOp?(isShip?'#ef4444':'#1e293b'):'#0284c7'};font-size:22px;">${isOp?(isShip?fl.icon:'🌊'):'❓'}</div>`;
+                    }).join('')}
+                </div>`;
+            }
+            window.fireShip = i => {
+                if (opened.has(i)) return;
+                opened.add(i); shots--;
+                if (ships.has(i)) { hits++; playSFX('goal'); } else playSFX('miss');
+                draw();
+                if (hits >= 6) setTimeout(() => finishAnyGame("Dengiz Jangi", true), 500);
+                else if (shots <= 0) setTimeout(() => finishAnyGame("Dengiz Jangi", false), 500);
+            };
+            draw();
+        }
+
+        // --- RUS SHASHKASI ---
+        function initCheckers(body) {
+            const brd = getEquippedItem('board');
+            let board = Array(36).fill(0);
+            [1,3,5,6,8,10].forEach(i => board[i] = 2);
+            [25,27,29,30,32,34].forEach(i => board[i] = 1);
+            let sel = -1;
+            function draw() {
+                body.innerHTML = `<div style="font-size:12px;color:var(--cyan);margin-bottom:8px;">Taxta: <b>${brd.name}</b> — Oq toshlaringiz bilan raqibni yeng!</div>
+                <div class="board-grid" style="grid-template-columns:repeat(6,48px);">
+                    ${board.map((v, i) => {
+                        const r = Math.floor(i/6), c = i%6, dark = (r+c)%2===1;
+                        return `<div class="cell-btn" onclick="tapChk(${i})" style="height:48px;background:${sel===i?'#00f0ff':(dark?'#1e293b':brd.val)};font-size:22px;">${v===1?'⚪':(v===2?'🔴':'')}</div>`;
+                    }).join('')}
+                </div>`;
+            }
+            window.tapChk = i => {
+                if (board[i] === 1) { sel = i; draw(); return; }
+                if (sel !== -1 && board[i] === 0 && Math.abs(i - sel) <= 14) {
+                    const mid = (i + sel) / 2;
+                    if (Number.isInteger(mid) && board[mid] === 2) { board[mid] = 0; playSFX('goal'); }
+                    board[i] = 1; board[sel] = 0; sel = -1;
+                    const enemies = board.map((v,idx)=>v===2?idx:-1).filter(x=>x!==-1);
+                    if (!enemies.length) { draw(); return finishAnyGame("Rus Shashkasi", true); }
+                    const eFrom = enemies[Math.floor(Math.random()*enemies.length)];
+                    if (eFrom + 5 < 36 && board[eFrom+5] === 0) { board[eFrom+5] = 2; board[eFrom] = 0; }
+                    draw();
+                }
+            };
+            draw();
+        }
+
+        // --- SHAXMAT BLITZ ---
+        function initChess(body) {
+            const brd = getEquippedItem('board');
+            let b = ['♜','♞','♝','♛','♚','♟','♟','♟','','','','','','','','','','','','','','','','','','','','','♙','♙','♙','♖','♘','♗','♕','♔'];
+            let sel = -1;
+            function draw() {
+                body.innerHTML = `<div style="font-size:12px;color:var(--cyan);margin-bottom:8px;">Taxta: <b>${brd.name}</b> — Raqib Shohini (♚) mot qiling!</div>
+                <div class="board-grid" style="grid-template-columns:repeat(6,48px);">
+                    ${b.map((v, i) => {
+                        const r = Math.floor(i/6), c = i%6, dark = (r+c)%2===1;
+                        return `<div class="cell-btn" onclick="tapChs(${i})" style="height:48px;background:${sel===i?'#00f0ff':(dark?'#334155':brd.val)};color:${'♙♖♘♗♕♔'.includes(v)?'#000':'#ff2a55'};font-size:24px;">${v}</div>`;
+                    }).join('')}
+                </div>`;
+            }
+            window.tapChs = i => {
+                if ('♙♖♘♗♕♔'.includes(b[i])) { sel = i; draw(); return; }
+                if (sel !== -1) {
+                    const captured = b[i];
+                    b[i] = b[sel]; b[sel] = ''; sel = -1; playSFX('kick');
+                    if (captured === '♚') { draw(); return finishAnyGame("Shaxmat Blitz", true); }
+                    const blacks = b.map((v,idx)=>'♜♞♝♛♚♟'.includes(v)?idx:-1).filter(x=>x!==-1);
+                    if (blacks.length) {
+                        const bf = blacks[Math.floor(Math.random()*blacks.length)];
+                        if (bf + 6 < 36 && !'♜♞♝♛♚♟'.includes(b[bf+6])) { b[bf+6] = b[bf]; b[bf] = ''; }
+                    }
+                    draw();
+                }
+            };
+            draw();
+        }
+
+        // --- X-O (TIC TAC TOE) ---
+        function initXO(body) {
+            let cells = Array(9).fill(''), turn = 'X';
+            function draw() {
+                body.innerHTML = `<div style="font-size:13px;color:var(--cyan);margin-bottom:10px;">Navbat: <b>${turn==='X'?'SIZ (❌)':onlineRivalName+' (⭕)'}</b></div>
+                <div class="board-grid" style="grid-template-columns:repeat(3,85px);">
+                    ${cells.map((v,i)=>`<div class="cell-btn" onclick="tapXO(${i})" style="height:85px;background:#1e293b;font-size:36px;">${v}</div>`).join('')}
+                </div>`;
+            }
+            function checkW(p) { return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(w=>w.every(i=>cells[i]===p)); }
+            window.tapXO = i => {
+                if (cells[i]) return;
+                cells[i] = turn; playSFX('kick');
+                if (checkW(turn)) { draw(); return finishAnyGame("X-O Duel", turn === 'X'); }
+                if (!cells.includes('')) { alert("Durrang!"); return finishAnyGame("X-O Duel", true); }
+                if (gameMode === 'FRIEND') { turn = turn === 'X' ? 'O' : 'X'; draw(); }
+                else {
+                    const empty = cells.map((v,idx)=>v===''?idx:-1).filter(x=>x!==-1);
+                    const ai = empty[Math.floor(Math.random()*empty.length)];
+                    cells[ai] = 'O'; draw();
+                    if (checkW('O')) finishAnyGame("X-O Duel", false);
+                }
+            };
+            draw();
+        }
+
+        // --- 2048 BATTLE ---
+        function init2048(body) {
+            let g = [2,0,2,0, 0,4,0,0, 0,0,2,0, 0,0,0,4], sc = 0;
+            function draw() {
+                document.getElementById('ar-sc').innerText = `🔢 BALL: ${sc} / 256`;
+                body.innerHTML = `<div class="board-grid" style="grid-template-columns:repeat(4,68px);margin-bottom:12px;">
+                    ${g.map(v=>`<div class="cell-btn" style="height:68px;background:${v?'#0284c7':'#1e293b'};font-size:20px;">${v||''}</div>`).join('')}
+                </div>
+                <div><button class="g-btn" onclick="mv2048(0)">⬅️</button><button class="g-btn" onclick="mv2048(1)">⬆️</button><button class="g-btn" onclick="mv2048(2)">⬇️</button><button class="g-btn" onclick="mv2048(3)">➡️</button></div>`;
+            }
+            window.mv2048 = () => {
+                for (let i = 0; i < 15; i++) if (g[i] && g[i] === g[i+1]) { g[i] *= 2; sc += g[i]; g[i+1] = 0; playSFX('kick'); }
+                const emp = g.map((v,i)=>v===0?i:-1).filter(x=>x!==-1);
+                if (emp.length) g[emp[Math.floor(Math.random()*emp.length)]] = Math.random() < 0.8 ? 2 : 4;
+                draw();
+                if (sc >= 256) finishAnyGame("2048 Battle", true);
+            };
+            draw();
+        }
+
+        // --- UNO KLASSIK ---
+        function initUNO(body) {
+            const dk = getEquippedItem('deck');
+            let myCards = ['🔴 7', '🔵 4', '🟡 +2', '🟢 9', '🌈 WILD'], topCard = '🔴 5';
+            function draw() {
+                body.innerHTML = `<div style="font-size:12px;color:var(--gold);margin-bottom:8px;">Koloda: <b>${dk.name}</b></div>
+                <div style="padding:24px 36px;border-radius:18px;background:${dk.val};border:3px solid var(--gold);font-size:28px;font-weight:900;margin-bottom:16px;">${topCard}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+                    ${myCards.map((c,i)=>`<button class="g-btn" onclick="playUno(${i})">${c}</button>`).join('')}
+                </div>`;
+            }
+            window.playUno = i => {
+                topCard = myCards[i]; myCards.splice(i, 1); playSFX('kick'); draw();
+                if (!myCards.length) finishAnyGame("UNO Klassik", true);
+            };
+            draw();
+        }
+
+        // --- DURAK ONLAYN ---
+        function initDurak(body) {
+            let cards = ['♠️ A', '♥️ K', '♦️ Q', '♣️ J', '♠️ 10'], enemy = 5;
+            function draw() {
+                document.getElementById('ar-sc').innerText = `SIZ: ${cards.length} | RAQIB: ${enemy}`;
+                body.innerHTML = `<div style="font-size:13px;color:var(--cyan);margin-bottom:14px;">Katta karta bilan hujum qiling!</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+                    ${cards.map((c,i)=>`<button class="g-btn" onclick="hitDurak(${i})">${c}</button>`).join('')}
+                </div>`;
+            }
+            window.hitDurak = i => {
+                cards.splice(i, 1); enemy--; playSFX('kick'); draw();
+                if (!cards.length) finishAnyGame("Durak Onlayn", true);
+            };
+            draw();
+        }
+
+        // --- JUMANJI / LUDO ---
+        function initLudo(body) {
+            const dc = getEquippedItem('dice');
+            let p1 = 0, p2 = 0;
+            function draw(lastRoll = '🎲') {
+                document.getElementById('ar-sc').innerText = `SIZ ${p1}/30 : ${p2}/30 ${onlineRivalName}`;
+                body.innerHTML = `<div style="font-size:48px;margin-bottom:12px;">${lastRoll}</div>
+                <div style="width:280px;background:#1e293b;border-radius:12px;padding:12px;margin-bottom:12px;">
+                    <div>🟢 Siz: <b>${p1} / 30 qadam</b></div>
+                    <div style="margin-top:6px;">🔴 Raqib: <b>${p2} / 30 qadam</b></div>
+                </div>
+                <button class="g-btn" onclick="rollLudo()">🎲 Zarik Tashlash (${dc.name})</button>`;
+            }
+            window.rollLudo = () => {
+                const r1 = Math.floor(Math.random()*6)+1, r2 = Math.floor(Math.random()*6)+1;
+                p1 = Math.min(30, p1 + r1); p2 = Math.min(30, p2 + r2); playSFX('kick'); draw(`🎲 ${r1}`);
+                if (p1 >= 30 || p2 >= 30) finishAnyGame("Jumanji / Ludo", p1 >= 30);
+            };
+            draw();
+        }
+
+        // --- NARDA ---
+        function initNarda(body) {
+            let p1 = 15, p2 = 15;
+            function draw(d = '🎲 🎲') {
+                document.getElementById('ar-sc').innerText = `QOLGAN TOSHLAR: ${p1} vs ${p2}`;
+                body.innerHTML = `<div style="font-size:36px;margin-bottom:12px;">${d}</div>
+                <button class="g-btn" onclick="rollNarda()">🎲 Qo‘sh Zarik Tashlash</button>`;
+            }
+            window.rollNarda = () => {
+                const a = Math.floor(Math.random()*6)+1, b = Math.floor(Math.random()*6)+1;
+                p1 = Math.max(0, p1 - (a === b ? 4 : 2)); p2 = Math.max(0, p2 - 2); playSFX('kick'); draw(`🎲 ${a} - ${b}`);
+                if (p1 === 0 || p2 === 0) finishAnyGame("Narda", p1 === 0);
+            };
+            draw();
+        }
+
+        // --- TEZKOR VIKTORINA ---
+        function initQuiz(body) {
+            const qs = [
+                { q: "Jahon chempionatini eng ko‘p yutgan terma jamoa qaysi?", a: ["Braziliya", "Germaniya", "Argentina"], c: 0 },
+                { q: "O‘zbekiston terma jamoasi sardori kim?", a: ["Odil Ahmedov", "Eldor Shomurodov", "Jaloliddin Masharipov"], c: 1 },
+                { q: "Futbolda penalti necha metrdan tepiladi?", a: ["9 metr", "11 metr", "13 metr"], c: 1 },
+                { q: "Eng ko‘p 'Oltin to‘p' sohibi kim?", a: ["Cristiano Ronaldo", "Lionel Messi", "Pelé"], c: 1 }
+            ];
+            let idx = 0, sc = 0;
+            function draw() {
+                const cur = qs[idx];
+                document.getElementById('ar-sc').innerText = `🧠 SAVOL ${idx+1}/4 • BALL: ${sc}`;
+                body.innerHTML = `<div style="background:#1e293b;padding:18px;border-radius:16px;text-align:center;max-width:320px;">
+                    <div style="font-size:15px;font-weight:800;margin-bottom:14px;">${cur.q}</div>
+                    ${cur.a.map((ans, i)=>`<button class="g-btn" style="width:100%;margin:5px 0;" onclick="ansQuiz(${i})">${ans}</button>`).join('')}
+                </div>`;
+            }
+            window.ansQuiz = i => {
+                if (i === qs[idx].c) { sc++; playSFX('goal'); } else playSFX('miss');
+                idx++;
+                if (idx >= qs.length) finishAnyGame("Tezkor Viktorina", sc >= 3);
+                else draw();
+            };
+            draw();
+        }
+
+        loadServer();
+    </script>
+</body>
+</html>
